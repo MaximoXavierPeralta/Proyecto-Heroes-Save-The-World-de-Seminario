@@ -1,0 +1,2330 @@
+{
+ "kit": "Snowcap Run",
+ "tile_px": {
+  "master": 128,
+  "export": [
+   128,
+   64
+  ]
+ },
+ "light": "top-left",
+ "units": "hitboxes are fractions of one tile, origin top-left of the cell; hitbox_poly = polygon points [x, y]",
+ "terrain": {
+  "snow": {
+   "sheet": "terrain/snow_blob47@{size}.png",
+   "cols": 8,
+   "type": "blob47",
+   "bits": {
+    "N": 1,
+    "NE": 2,
+    "E": 4,
+    "SE": 8,
+    "S": 16,
+    "SW": 32,
+    "W": 64,
+    "NW": 128
+   },
+   "rule": "corner bit counts only when both neighbouring sides are solid; slope tiles count as snow neighbours",
+   "collision": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tags": [
+    "solid"
+   ],
+   "tiles": [
+    {
+     "index": 0,
+     "col": 0,
+     "row": 0,
+     "mask": 0
+    },
+    {
+     "index": 1,
+     "col": 1,
+     "row": 0,
+     "mask": 1
+    },
+    {
+     "index": 2,
+     "col": 2,
+     "row": 0,
+     "mask": 4
+    },
+    {
+     "index": 3,
+     "col": 3,
+     "row": 0,
+     "mask": 5
+    },
+    {
+     "index": 4,
+     "col": 4,
+     "row": 0,
+     "mask": 7
+    },
+    {
+     "index": 5,
+     "col": 5,
+     "row": 0,
+     "mask": 16
+    },
+    {
+     "index": 6,
+     "col": 6,
+     "row": 0,
+     "mask": 17
+    },
+    {
+     "index": 7,
+     "col": 7,
+     "row": 0,
+     "mask": 20
+    },
+    {
+     "index": 8,
+     "col": 0,
+     "row": 1,
+     "mask": 21
+    },
+    {
+     "index": 9,
+     "col": 1,
+     "row": 1,
+     "mask": 23
+    },
+    {
+     "index": 10,
+     "col": 2,
+     "row": 1,
+     "mask": 28
+    },
+    {
+     "index": 11,
+     "col": 3,
+     "row": 1,
+     "mask": 29
+    },
+    {
+     "index": 12,
+     "col": 4,
+     "row": 1,
+     "mask": 31
+    },
+    {
+     "index": 13,
+     "col": 5,
+     "row": 1,
+     "mask": 64
+    },
+    {
+     "index": 14,
+     "col": 6,
+     "row": 1,
+     "mask": 65
+    },
+    {
+     "index": 15,
+     "col": 7,
+     "row": 1,
+     "mask": 68
+    },
+    {
+     "index": 16,
+     "col": 0,
+     "row": 2,
+     "mask": 69
+    },
+    {
+     "index": 17,
+     "col": 1,
+     "row": 2,
+     "mask": 71
+    },
+    {
+     "index": 18,
+     "col": 2,
+     "row": 2,
+     "mask": 80
+    },
+    {
+     "index": 19,
+     "col": 3,
+     "row": 2,
+     "mask": 81
+    },
+    {
+     "index": 20,
+     "col": 4,
+     "row": 2,
+     "mask": 84
+    },
+    {
+     "index": 21,
+     "col": 5,
+     "row": 2,
+     "mask": 85
+    },
+    {
+     "index": 22,
+     "col": 6,
+     "row": 2,
+     "mask": 87
+    },
+    {
+     "index": 23,
+     "col": 7,
+     "row": 2,
+     "mask": 92
+    },
+    {
+     "index": 24,
+     "col": 0,
+     "row": 3,
+     "mask": 93
+    },
+    {
+     "index": 25,
+     "col": 1,
+     "row": 3,
+     "mask": 95
+    },
+    {
+     "index": 26,
+     "col": 2,
+     "row": 3,
+     "mask": 112
+    },
+    {
+     "index": 27,
+     "col": 3,
+     "row": 3,
+     "mask": 113
+    },
+    {
+     "index": 28,
+     "col": 4,
+     "row": 3,
+     "mask": 116
+    },
+    {
+     "index": 29,
+     "col": 5,
+     "row": 3,
+     "mask": 117
+    },
+    {
+     "index": 30,
+     "col": 6,
+     "row": 3,
+     "mask": 119
+    },
+    {
+     "index": 31,
+     "col": 7,
+     "row": 3,
+     "mask": 124
+    },
+    {
+     "index": 32,
+     "col": 0,
+     "row": 4,
+     "mask": 125
+    },
+    {
+     "index": 33,
+     "col": 1,
+     "row": 4,
+     "mask": 127
+    },
+    {
+     "index": 34,
+     "col": 2,
+     "row": 4,
+     "mask": 193
+    },
+    {
+     "index": 35,
+     "col": 3,
+     "row": 4,
+     "mask": 197
+    },
+    {
+     "index": 36,
+     "col": 4,
+     "row": 4,
+     "mask": 199
+    },
+    {
+     "index": 37,
+     "col": 5,
+     "row": 4,
+     "mask": 209
+    },
+    {
+     "index": 38,
+     "col": 6,
+     "row": 4,
+     "mask": 213
+    },
+    {
+     "index": 39,
+     "col": 7,
+     "row": 4,
+     "mask": 215
+    },
+    {
+     "index": 40,
+     "col": 0,
+     "row": 5,
+     "mask": 221
+    },
+    {
+     "index": 41,
+     "col": 1,
+     "row": 5,
+     "mask": 223
+    },
+    {
+     "index": 42,
+     "col": 2,
+     "row": 5,
+     "mask": 241
+    },
+    {
+     "index": 43,
+     "col": 3,
+     "row": 5,
+     "mask": 245
+    },
+    {
+     "index": 44,
+     "col": 4,
+     "row": 5,
+     "mask": 247
+    },
+    {
+     "index": 45,
+     "col": 5,
+     "row": 5,
+     "mask": 253
+    },
+    {
+     "index": 46,
+     "col": 6,
+     "row": 5,
+     "mask": 255
+    },
+    {
+     "index": 47,
+     "col": 7,
+     "row": 5,
+     "mask": 255,
+     "variant": "b"
+    }
+   ]
+  },
+  "slopes": {
+   "sheet": "terrain/snow_slopes@{size}.png",
+   "cols": 6,
+   "rows": 3,
+   "tiles": [
+    {
+     "name": "slope45_up",
+     "col": 0,
+     "row": 0,
+     "index": 0,
+     "hitbox_poly": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "angle_deg": 45
+    },
+    {
+     "name": "slope45_up_foot",
+     "col": 1,
+     "row": 0,
+     "index": 1,
+     "hitbox": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "note": "full tile that carries the slope snow cap; place it directly under the slope tile"
+    },
+    {
+     "name": "slope22a_up",
+     "col": 2,
+     "row": 0,
+     "index": 2,
+     "hitbox_poly": [
+      [
+       0,
+       1
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "angle_deg": 22.5
+    },
+    {
+     "name": "slope22a_up_foot",
+     "col": 3,
+     "row": 0,
+     "index": 3,
+     "hitbox": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "note": "full tile that carries the slope snow cap; place it directly under the slope tile"
+    },
+    {
+     "name": "slope22b_up",
+     "col": 4,
+     "row": 0,
+     "index": 4,
+     "hitbox_poly": [
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       0.0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ],
+     "angle_deg": 22.5
+    },
+    {
+     "name": "slope45_down",
+     "col": 0,
+     "row": 1,
+     "index": 6,
+     "hitbox_poly": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "angle_deg": 45
+    },
+    {
+     "name": "slope45_down_foot",
+     "col": 1,
+     "row": 1,
+     "index": 7,
+     "hitbox": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "note": "full tile that carries the slope snow cap; place it directly under the slope tile"
+    },
+    {
+     "name": "slope22a_down",
+     "col": 2,
+     "row": 1,
+     "index": 8,
+     "hitbox_poly": [
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0.5
+      ],
+      [
+       1,
+       1
+      ]
+     ],
+     "angle_deg": 22.5
+    },
+    {
+     "name": "slope22a_down_foot",
+     "col": 3,
+     "row": 1,
+     "index": 9,
+     "hitbox": [
+      0,
+      0,
+      1,
+      1
+     ],
+     "note": "full tile that carries the slope snow cap; place it directly under the slope tile"
+    },
+    {
+     "name": "slope22b_down",
+     "col": 4,
+     "row": 1,
+     "index": 10,
+     "hitbox_poly": [
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ],
+      [
+       0,
+       0.0
+      ],
+      [
+       1,
+       0.5
+      ]
+     ],
+     "angle_deg": 22.5
+    },
+    {
+     "name": "ceil45_up",
+     "col": 0,
+     "row": 2,
+     "index": 12,
+     "hitbox_poly": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1.0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "angle_deg": 45,
+     "ceiling": true,
+     "note": "vertical mirror of slope45_up: solid above the line"
+    },
+    {
+     "name": "ceil45_down",
+     "col": 1,
+     "row": 2,
+     "index": 13,
+     "hitbox_poly": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "angle_deg": 45,
+     "ceiling": true,
+     "note": "vertical mirror of slope45_down: solid above the line"
+    },
+    {
+     "name": "ceil22a_up",
+     "col": 2,
+     "row": 2,
+     "index": 14,
+     "hitbox_poly": [
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "angle_deg": 22.5,
+     "ceiling": true,
+     "note": "vertical mirror of slope22a_up: solid above the line"
+    },
+    {
+     "name": "ceil22b_up",
+     "col": 3,
+     "row": 2,
+     "index": 15,
+     "hitbox_poly": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1.0
+      ],
+      [
+       0,
+       0.5
+      ]
+     ],
+     "angle_deg": 22.5,
+     "ceiling": true,
+     "note": "vertical mirror of slope22b_up: solid above the line"
+    },
+    {
+     "name": "ceil22b_down",
+     "col": 4,
+     "row": 2,
+     "index": 16,
+     "hitbox_poly": [
+      [
+       1,
+       0.5
+      ],
+      [
+       0,
+       1.0
+      ],
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ]
+     ],
+     "angle_deg": 22.5,
+     "ceiling": true,
+     "note": "vertical mirror of slope22b_down: solid above the line"
+    },
+    {
+     "name": "ceil22a_down",
+     "col": 5,
+     "row": 2,
+     "index": 17,
+     "hitbox_poly": [
+      [
+       1,
+       0
+      ],
+      [
+       0,
+       0.5
+      ],
+      [
+       0,
+       0
+      ]
+     ],
+     "angle_deg": 22.5,
+     "ceiling": true,
+     "note": "vertical mirror of slope22a_down: solid above the line"
+    }
+   ],
+   "note": "surface heights at tile edges are 0, 0.5 or 1 tile, so slopes join flat tiles and each other; 22.5 deg = 22a (low half) + 22b (high half); neighbours treat slope tiles as solid for the blob mask; row 2 = ceiling tiles (ceil*), the vertical mirror of each slope, for overhangs and cave roofs"
+  },
+  "ice": {
+   "sheet": "terrain/ice_16@{size}.png",
+   "cols": 4,
+   "mask_bits": {
+    "N": 1,
+    "E": 2,
+    "S": 4,
+    "W": 8
+   },
+   "index": "tile index = mask",
+   "collision": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "tags": [
+    "slippery"
+   ],
+   "friction": 0.05,
+   "type": "mask16"
+  }
+ },
+ "pieces": {
+  "plank_l": {
+   "atlas_index": 0,
+   "file": "pieces/plank_l@{size}.png",
+   "one_way": true,
+   "hitbox": [
+    0,
+    0,
+    1,
+    0.297
+   ]
+  },
+  "plank_m": {
+   "atlas_index": 1,
+   "file": "pieces/plank_m@{size}.png",
+   "one_way": true,
+   "hitbox": [
+    0,
+    0,
+    1,
+    0.297
+   ]
+  },
+  "plank_r": {
+   "atlas_index": 2,
+   "file": "pieces/plank_r@{size}.png",
+   "one_way": true,
+   "hitbox": [
+    0,
+    0,
+    1,
+    0.297
+   ]
+  },
+  "plank_single": {
+   "atlas_index": 3,
+   "file": "pieces/plank_single@{size}.png",
+   "one_way": true,
+   "hitbox": [
+    0,
+    0,
+    1,
+    0.297
+   ]
+  },
+  "icesheet_l": {
+   "atlas_index": 4,
+   "file": "pieces/icesheet_l@{size}.png",
+   "overlay": true,
+   "slippery": true,
+   "friction": 0.05,
+   "note": "decoration layer above a snow tile; the tile under it collides, this only marks it slippery"
+  },
+  "icesheet_m": {
+   "atlas_index": 5,
+   "file": "pieces/icesheet_m@{size}.png",
+   "overlay": true,
+   "slippery": true,
+   "friction": 0.05,
+   "note": "decoration layer above a snow tile; the tile under it collides, this only marks it slippery"
+  },
+  "icesheet_r": {
+   "atlas_index": 6,
+   "file": "pieces/icesheet_r@{size}.png",
+   "overlay": true,
+   "slippery": true,
+   "friction": 0.05,
+   "note": "decoration layer above a snow tile; the tile under it collides, this only marks it slippery"
+  },
+  "icesheet_single": {
+   "atlas_index": 7,
+   "file": "pieces/icesheet_single@{size}.png",
+   "overlay": true,
+   "slippery": true,
+   "friction": 0.05,
+   "note": "decoration layer above a snow tile; the tile under it collides, this only marks it slippery"
+  },
+  "icespikes": {
+   "atlas_index": 8,
+   "file": "pieces/icespikes@{size}.png",
+   "hazard": true,
+   "hitbox": [
+    0.08,
+    0.738,
+    0.92,
+    1
+   ]
+  }
+ },
+ "pieces_atlas": "pieces/pieces_sheet@{size}.png",
+ "props": {
+  "icicle_hang": {
+   "file": "props/icicle_hang@{size}.png",
+   "size": [
+    128,
+    257
+   ],
+   "anchor": [
+    64,
+    0
+   ],
+   "anchor_kind": "top_centre",
+   "bbox": [
+    18,
+    0,
+    111,
+    236
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.7,
+    "dy": -4.0
+   },
+   "group": "icicle",
+   "state": "hang"
+  },
+  "icicle_crack": {
+   "file": "props/icicle_crack@{size}.png",
+   "size": [
+    128,
+    257
+   ],
+   "anchor": [
+    64,
+    0
+   ],
+   "anchor_kind": "top_centre",
+   "bbox": [
+    18,
+    0,
+    112,
+    238
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.7,
+    "dy": -4.0
+   },
+   "group": "icicle",
+   "state": "crack"
+  },
+  "icicle_fall": {
+   "file": "props/icicle_fall@{size}.png",
+   "size": [
+    128,
+    257
+   ],
+   "anchor": [
+    64,
+    0
+   ],
+   "anchor_kind": "top_centre",
+   "bbox": [
+    35,
+    31,
+    95,
+    247
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.7,
+    "dy": -4.0
+   },
+   "group": "icicle",
+   "state": "fall"
+  },
+  "icicle_shards": {
+   "file": "props/icicle_shards@{size}.png",
+   "size": [
+    144,
+    65
+   ],
+   "anchor": [
+    72,
+    65
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    5,
+    22,
+    140,
+    65
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -1.5,
+    "dy": 12.0
+   }
+  },
+  "flag_off": {
+   "file": "props/flag_off@{size}.png",
+   "size": [
+    172,
+    337
+   ],
+   "anchor": [
+    86,
+    337
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    21,
+    4,
+    117,
+    337
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": 3.2,
+    "dy": 12.0
+   },
+   "group": "flag",
+   "state": "off"
+  },
+  "flag_on": {
+   "file": "props/flag_on@{size}.png",
+   "size": [
+    172,
+    337
+   ],
+   "anchor": [
+    86,
+    337
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    22,
+    4,
+    168,
+    337
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": 3.2,
+    "dy": 12.0
+   },
+   "group": "flag",
+   "state": "on"
+  },
+  "iceblock_intact": {
+   "file": "props/iceblock_intact@{size}.png",
+   "size": [
+    128,
+    128
+   ],
+   "anchor": [
+    64.0,
+    128
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    0,
+    0,
+    128,
+    128
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.2,
+    "dy": 5.0
+   },
+   "group": "iceblock",
+   "state": "intact"
+  },
+  "iceblock_cracked": {
+   "file": "props/iceblock_cracked@{size}.png",
+   "size": [
+    128,
+    128
+   ],
+   "anchor": [
+    64.0,
+    128
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    0,
+    0,
+    128,
+    128
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.2,
+    "dy": 5.0
+   },
+   "group": "iceblock",
+   "state": "cracked"
+  },
+  "iceblock_breaking": {
+   "file": "props/iceblock_breaking@{size}.png",
+   "size": [
+    128,
+    128
+   ],
+   "anchor": [
+    64.0,
+    128
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    0,
+    0,
+    128,
+    128
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.2,
+    "dy": 5.0
+   },
+   "group": "iceblock",
+   "state": "breaking"
+  },
+  "iceblock_broken": {
+   "file": "props/iceblock_broken@{size}.png",
+   "size": [
+    128,
+    128
+   ],
+   "anchor": [
+    64.0,
+    128
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    1,
+    4,
+    119,
+    120
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.2,
+    "dy": 5.0
+   },
+   "group": "iceblock",
+   "state": "broken"
+  },
+  "spring_idle": {
+   "file": "props/spring_idle@{size}.png",
+   "size": [
+    142,
+    138
+   ],
+   "anchor": [
+    71,
+    138
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    49,
+    137,
+    138
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.8,
+    "dy": 8.0
+   },
+   "group": "spring",
+   "state": "idle"
+  },
+  "spring_boing": {
+   "file": "props/spring_boing@{size}.png",
+   "size": [
+    142,
+    138
+   ],
+   "anchor": [
+    71,
+    138
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    4,
+    136,
+    138
+   ],
+   "sheet": "traps",
+   "drift_px": {
+    "dx": -0.8,
+    "dy": 8.0
+   },
+   "group": "spring",
+   "state": "boing"
+  },
+  "pine_big": {
+   "file": "props/pine_big@{size}.png",
+   "size": [
+    288,
+    463
+   ],
+   "anchor": [
+    144,
+    463
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    5,
+    283,
+    463
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -2.0,
+    "dy": 0.0
+   }
+  },
+  "pine_small": {
+   "file": "props/pine_small@{size}.png",
+   "size": [
+    190,
+    286
+   ],
+   "anchor": [
+    95,
+    286
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    5,
+    5,
+    184,
+    286
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -3.0,
+    "dy": 5.0
+   }
+  },
+  "lantern": {
+   "file": "props/lantern@{size}.png",
+   "size": [
+    128,
+    361
+   ],
+   "anchor": [
+    64,
+    361
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    16,
+    5,
+    112,
+    361
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -8.5,
+    "dy": -1.0
+   },
+   "light_px": [
+    61.5,
+    93.4
+   ]
+  },
+  "signpost": {
+   "file": "props/signpost@{size}.png",
+   "size": [
+    162,
+    213
+   ],
+   "anchor": [
+    81,
+    213
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    7,
+    5,
+    157,
+    213
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -12.0,
+    "dy": -1.0
+   }
+  },
+  "crate": {
+   "file": "props/crate@{size}.png",
+   "size": [
+    170,
+    164
+   ],
+   "anchor": [
+    85,
+    164
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    5,
+    165,
+    164
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -8.5,
+    "dy": -1.0
+   }
+  },
+  "crystals": {
+   "file": "props/crystals@{size}.png",
+   "size": [
+    162,
+    159
+   ],
+   "anchor": [
+    81,
+    159
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    5,
+    5,
+    154,
+    159
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": 3.5,
+    "dy": 1.0
+   }
+  },
+  "bush": {
+   "file": "props/bush@{size}.png",
+   "size": [
+    160,
+    127
+   ],
+   "anchor": [
+    80,
+    127
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    5,
+    154,
+    127
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": 1.0,
+    "dy": -31.0
+   }
+  },
+  "boulder": {
+   "file": "props/boulder@{size}.png",
+   "size": [
+    208,
+    137
+   ],
+   "anchor": [
+    104,
+    137
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    10,
+    5,
+    202,
+    137
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -6.5,
+    "dy": -30.0
+   }
+  },
+  "logs": {
+   "file": "props/logs@{size}.png",
+   "size": [
+    226,
+    143
+   ],
+   "anchor": [
+    113,
+    143
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    7,
+    5,
+    220,
+    143
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -8.0,
+    "dy": -30.0
+   }
+  },
+  "fence": {
+   "file": "props/fence@{size}.png",
+   "size": [
+    246,
+    169
+   ],
+   "anchor": [
+    123,
+    169
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    5,
+    240,
+    169
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": -9.0,
+    "dy": -26.0
+   }
+  },
+  "drift": {
+   "file": "props/drift@{size}.png",
+   "size": [
+    372,
+    102
+   ],
+   "anchor": [
+    186,
+    102
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    5,
+    5,
+    366,
+    102
+   ],
+   "sheet": "decor",
+   "drift_px": {
+    "dx": 8.5,
+    "dy": -28.0
+   }
+  },
+  "start_gate": {
+   "file": "props/start_gate@{size}.png",
+   "size": [
+    436,
+    430
+   ],
+   "anchor": [
+    218,
+    430
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    8,
+    46,
+    426,
+    430
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -0.5,
+    "dy": 11.0
+   },
+   "text_box": [
+    54,
+    136,
+    382,
+    192
+   ],
+   "text": "START",
+   "note": "start_gate with \"START\" written by code (Lilita One); the blank version has a text_box for your own words"
+  },
+  "finish_gate": {
+   "file": "props/finish_gate@{size}.png",
+   "size": [
+    442,
+    437
+   ],
+   "anchor": [
+    221,
+    437
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    12,
+    3,
+    438,
+    437
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": 0.5,
+    "dy": 11.0
+   },
+   "text_box": [
+    57,
+    143,
+    385,
+    199
+   ],
+   "text": "FINISH",
+   "note": "finish_gate with \"FINISH\" written by code (Lilita One); the blank version has a text_box for your own words"
+  },
+  "distance_post": {
+   "file": "props/distance_post@{size}.png",
+   "size": [
+    188,
+    257
+   ],
+   "anchor": [
+    94,
+    257
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    4,
+    3,
+    178,
+    257
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -1.0,
+    "dy": 16.0
+   },
+   "text_box": [
+    28,
+    47,
+    154,
+    109
+   ]
+  },
+  "marker_pole": {
+   "file": "props/marker_pole@{size}.png",
+   "size": [
+    128,
+    256
+   ],
+   "anchor": [
+    64,
+    256
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    6,
+    3,
+    112,
+    256
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": 0.0,
+    "dy": 14.0
+   }
+  },
+  "ramp_kicker": {
+   "file": "props/ramp_kicker@{size}.png",
+   "size": [
+    302,
+    162
+   ],
+   "anchor": [
+    151,
+    162
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    4,
+    3,
+    299,
+    162
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -10.0,
+    "dy": 11.0
+   },
+   "surface": [
+    [
+     -1.117,
+     0.297
+    ],
+    [
+     -1.055,
+     0.344
+    ],
+    [
+     -0.992,
+     0.375
+    ],
+    [
+     -0.93,
+     0.398
+    ],
+    [
+     -0.867,
+     0.422
+    ],
+    [
+     -0.805,
+     0.445
+    ],
+    [
+     -0.742,
+     0.469
+    ],
+    [
+     -0.68,
+     0.492
+    ],
+    [
+     -0.617,
+     0.523
+    ],
+    [
+     -0.555,
+     0.562
+    ],
+    [
+     -0.492,
+     0.602
+    ],
+    [
+     -0.43,
+     0.633
+    ],
+    [
+     -0.367,
+     0.664
+    ],
+    [
+     -0.305,
+     0.695
+    ],
+    [
+     -0.242,
+     0.734
+    ],
+    [
+     -0.18,
+     0.766
+    ],
+    [
+     -0.117,
+     0.797
+    ],
+    [
+     -0.055,
+     0.82
+    ],
+    [
+     0.008,
+     0.852
+    ],
+    [
+     0.07,
+     0.875
+    ],
+    [
+     0.133,
+     0.898
+    ],
+    [
+     0.195,
+     0.93
+    ],
+    [
+     0.258,
+     0.961
+    ],
+    [
+     0.32,
+     1.0
+    ],
+    [
+     0.383,
+     1.039
+    ],
+    [
+     0.445,
+     1.078
+    ],
+    [
+     0.508,
+     1.117
+    ],
+    [
+     0.57,
+     1.156
+    ],
+    [
+     0.633,
+     1.188
+    ],
+    [
+     0.695,
+     1.211
+    ],
+    [
+     0.758,
+     1.227
+    ],
+    [
+     0.82,
+     1.234
+    ],
+    [
+     0.883,
+     1.227
+    ],
+    [
+     0.945,
+     1.195
+    ],
+    [
+     1.008,
+     1.172
+    ],
+    [
+     1.07,
+     1.141
+    ],
+    [
+     1.133,
+     1.07
+    ]
+   ],
+   "hitbox_poly": [
+    [
+     -1.117,
+     0
+    ],
+    [
+     -1.117,
+     0.297
+    ],
+    [
+     -1.055,
+     0.344
+    ],
+    [
+     -0.992,
+     0.375
+    ],
+    [
+     -0.93,
+     0.398
+    ],
+    [
+     -0.867,
+     0.422
+    ],
+    [
+     -0.805,
+     0.445
+    ],
+    [
+     -0.742,
+     0.469
+    ],
+    [
+     -0.68,
+     0.492
+    ],
+    [
+     -0.617,
+     0.523
+    ],
+    [
+     -0.555,
+     0.562
+    ],
+    [
+     -0.492,
+     0.602
+    ],
+    [
+     -0.43,
+     0.633
+    ],
+    [
+     -0.367,
+     0.664
+    ],
+    [
+     -0.305,
+     0.695
+    ],
+    [
+     -0.242,
+     0.734
+    ],
+    [
+     -0.18,
+     0.766
+    ],
+    [
+     -0.117,
+     0.797
+    ],
+    [
+     -0.055,
+     0.82
+    ],
+    [
+     0.008,
+     0.852
+    ],
+    [
+     0.07,
+     0.875
+    ],
+    [
+     0.133,
+     0.898
+    ],
+    [
+     0.195,
+     0.93
+    ],
+    [
+     0.258,
+     0.961
+    ],
+    [
+     0.32,
+     1.0
+    ],
+    [
+     0.383,
+     1.039
+    ],
+    [
+     0.445,
+     1.078
+    ],
+    [
+     0.508,
+     1.117
+    ],
+    [
+     0.57,
+     1.156
+    ],
+    [
+     0.633,
+     1.188
+    ],
+    [
+     0.695,
+     1.211
+    ],
+    [
+     0.758,
+     1.227
+    ],
+    [
+     0.82,
+     1.234
+    ],
+    [
+     0.883,
+     1.227
+    ],
+    [
+     0.945,
+     1.195
+    ],
+    [
+     1.008,
+     1.172
+    ],
+    [
+     1.07,
+     1.141
+    ],
+    [
+     1.133,
+     1.07
+    ],
+    [
+     1.133,
+     0
+    ]
+   ],
+   "note": "ski-jump ramp: walkable along \"surface\" (tile units from the bottom-centre anchor, y up); 2 tiles wide on the grid"
+  },
+  "start_gate_blank": {
+   "file": "props/start_gate_blank@{size}.png",
+   "size": [
+    436,
+    430
+   ],
+   "anchor": [
+    218,
+    430
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    8,
+    46,
+    426,
+    430
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -0.5,
+    "dy": 11.0
+   },
+   "text_box": [
+    54,
+    136,
+    382,
+    192
+   ]
+  },
+  "finish_gate_blank": {
+   "file": "props/finish_gate_blank@{size}.png",
+   "size": [
+    442,
+    437
+   ],
+   "anchor": [
+    221,
+    437
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    12,
+    3,
+    438,
+    437
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": 0.5,
+    "dy": 11.0
+   },
+   "text_box": [
+    57,
+    143,
+    385,
+    199
+   ]
+  },
+  "distance_100": {
+   "file": "props/distance_100@{size}.png",
+   "size": [
+    188,
+    257
+   ],
+   "anchor": [
+    94,
+    257
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    4,
+    3,
+    178,
+    257
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -1.0,
+    "dy": 16.0
+   },
+   "text_box": [
+    28,
+    47,
+    154,
+    109
+   ],
+   "text": "100 m",
+   "note": "distance_post with \"100 m\" written by code (Lilita One); the blank version has a text_box for your own words"
+  },
+  "distance_500": {
+   "file": "props/distance_500@{size}.png",
+   "size": [
+    188,
+    257
+   ],
+   "anchor": [
+    94,
+    257
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    4,
+    3,
+    178,
+    257
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -1.0,
+    "dy": 16.0
+   },
+   "text_box": [
+    28,
+    47,
+    154,
+    109
+   ],
+   "text": "500 m",
+   "note": "distance_post with \"500 m\" written by code (Lilita One); the blank version has a text_box for your own words"
+  },
+  "distance_1000": {
+   "file": "props/distance_1000@{size}.png",
+   "size": [
+    188,
+    257
+   ],
+   "anchor": [
+    94,
+    257
+   ],
+   "anchor_kind": "bottom_centre",
+   "bbox": [
+    4,
+    3,
+    178,
+    257
+   ],
+   "sheet": "runner",
+   "drift_px": {
+    "dx": -1.0,
+    "dy": 16.0
+   },
+   "text_box": [
+    28,
+    47,
+    154,
+    109
+   ],
+   "text": "1000 m",
+   "note": "distance_post with \"1000 m\" written by code (Lilita One); the blank version has a text_box for your own words"
+  }
+ },
+ "icons": {
+  "coin": {
+   "file": "icons/coin@{size}.png",
+   "src_box": [
+    55,
+    58,
+    355,
+    353
+   ]
+  },
+  "gem_blue": {
+   "file": "icons/gem_blue@{size}.png",
+   "src_box": [
+    445,
+    57,
+    719,
+    355
+   ]
+  },
+  "gem_green": {
+   "file": "icons/gem_green@{size}.png",
+   "src_box": [
+    822,
+    68,
+    1093,
+    345
+   ]
+  },
+  "heart": {
+   "file": "icons/heart@{size}.png",
+   "src_box": [
+    1185,
+    75,
+    1483,
+    337
+   ]
+  },
+  "star": {
+   "file": "icons/star@{size}.png",
+   "src_box": [
+    52,
+    416,
+    356,
+    711
+   ]
+  },
+  "snowflake": {
+   "file": "icons/snowflake@{size}.png",
+   "src_box": [
+    434,
+    416,
+    733,
+    726
+   ]
+  },
+  "key": {
+   "file": "icons/key@{size}.png",
+   "src_box": [
+    833,
+    416,
+    1103,
+    723
+   ]
+  },
+  "magnet": {
+   "file": "icons/magnet@{size}.png",
+   "src_box": [
+    1185,
+    411,
+    1484,
+    718
+   ]
+  },
+  "shield": {
+   "file": "icons/shield@{size}.png",
+   "src_box": [
+    51,
+    782,
+    357,
+    1088
+   ]
+  },
+  "boost": {
+   "file": "icons/boost@{size}.png",
+   "src_box": [
+    442,
+    775,
+    725,
+    1094
+   ]
+  },
+  "cocoa": {
+   "file": "icons/cocoa@{size}.png",
+   "src_box": [
+    824,
+    776,
+    1110,
+    1093
+   ]
+  },
+  "skates": {
+   "file": "icons/skates@{size}.png",
+   "src_box": [
+    1178,
+    781,
+    1496,
+    1094
+   ]
+  }
+ },
+ "fx": {
+  "snowflakes": {
+   "file": "fx/snowflakes@{size}.png",
+   "frames": 4,
+   "cell": 32,
+   "fps": 0,
+   "loop": false,
+   "anchor": "centre",
+   "note": "4 static particles; lab: 3 depth layers, size 0.4-1.2, fall 30-110 px/s, sway, wind adds vx"
+  },
+  "snow_puff": {
+   "file": "fx/snow_puff@{size}.png",
+   "frames": 8,
+   "cell": 128,
+   "fps": 18,
+   "loop": false,
+   "anchor": "bottom_centre",
+   "note": "landing / skid; anchor = feet"
+  },
+  "ice_shatter": {
+   "file": "fx/ice_shatter@{size}.png",
+   "frames": 8,
+   "cell": 128,
+   "fps": 16,
+   "loop": false,
+   "anchor": "centre",
+   "note": "icicle hit / ice block break"
+  },
+  "wind_streak": {
+   "file": "fx/wind_streak@{size}.png",
+   "frames": 8,
+   "cell": [
+    256,
+    128
+   ],
+   "fps": 12,
+   "loop": false,
+   "anchor": "centre",
+   "note": "gust line; spawn several, move with the wind speed"
+  },
+  "sparkle": {
+   "file": "fx/sparkle@{size}.png",
+   "frames": 6,
+   "cell": 64,
+   "fps": 18,
+   "loop": false,
+   "anchor": "centre",
+   "note": "pickup"
+  },
+  "coin_spin": {
+   "file": "fx/coin_spin@{size}.png",
+   "frames": 8,
+   "cell": 128,
+   "fps": 12,
+   "loop": true,
+   "anchor": "centre",
+   "note": "painted coin icon squashed in x"
+  },
+  "lantern_glow": {
+   "file": "fx/lantern_glow@{size}.png",
+   "frames": 1,
+   "cell": 256,
+   "anchor": "centre",
+   "blend": "screen",
+   "note": "centre it on props.lantern.light_px"
+  }
+ },
+ "parallax": {
+  "base": [
+   1920,
+   1080
+  ],
+  "order": "back to front",
+  "layers": [
+   {
+    "id": "sky",
+    "file": "parallax/sky.png",
+    "w": 512,
+    "h": 1080,
+    "y": 0,
+    "factor": 0,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "code gradient, tile horizontally, 512 wide"
+   },
+   {
+    "id": "sun",
+    "file": "parallax/sun.png",
+    "w": 760,
+    "h": 760,
+    "y": -120,
+    "factor": 0.02,
+    "auto_px_s": 0,
+    "loop_x": false,
+    "note": "soft winter sun glow (light from the top-left), place x\u2248-80",
+    "x": -80
+   },
+   {
+    "id": "clouds",
+    "file": "parallax/clouds.png",
+    "w": 1800,
+    "h": 260,
+    "y": 110,
+    "factor": 0.05,
+    "auto_px_s": -10,
+    "loop_x": true,
+    "note": "3 soft clouds side by side (600 px each), loops"
+   },
+   {
+    "id": "far",
+    "file": "parallax/far.png",
+    "w": 1072,
+    "h": 470,
+    "y": 140,
+    "factor": 0.1,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "pale far mountain range (AI)"
+   },
+   {
+    "id": "haze_far",
+    "file": "parallax/haze_far.png",
+    "w": 1024,
+    "h": 300,
+    "y": 440,
+    "factor": 0.15,
+    "auto_px_s": -6,
+    "loop_x": true,
+    "note": "code snow haze, loops (period 1024)"
+   },
+   {
+    "id": "near",
+    "file": "parallax/near.png",
+    "w": 1138,
+    "h": 520,
+    "y": 230,
+    "factor": 0.25,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "near snowy mountain range (AI)"
+   },
+   {
+    "id": "haze_near",
+    "file": "parallax/haze_near.png",
+    "w": 1024,
+    "h": 330,
+    "y": 560,
+    "factor": 0.3,
+    "auto_px_s": -12,
+    "loop_x": true,
+    "note": "code snow haze, loops (period 1024)"
+   },
+   {
+    "id": "forest",
+    "file": "parallax/forest.png",
+    "w": 1218,
+    "h": 330,
+    "y": 460,
+    "factor": 0.5,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "snowy pine forest band (AI)",
+    "fill_below": "#e6edf7"
+   }
+  ],
+  "note": "x_screen = -camera_x * factor (+ auto_px_s * t); layers loop horizontally; snowfall + wind are code FX in front of the forest (see fx.json)"
+ },
+ "parallax_sunset": {
+  "base": [
+   1920,
+   1080
+  ],
+  "order": "back to front",
+  "variant": "sunset",
+  "layers": [
+   {
+    "id": "sky",
+    "file": "parallax/sunset/sky.png",
+    "w": 512,
+    "h": 1080,
+    "y": 0,
+    "factor": 0,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "code gradient, tile horizontally, 512 wide \u00b7 sunset colour grade (code)"
+   },
+   {
+    "id": "sun",
+    "file": "parallax/sunset/sun.png",
+    "w": 900,
+    "h": 900,
+    "y": -120,
+    "factor": 0.02,
+    "auto_px_s": 0,
+    "loop_x": false,
+    "note": "low orange sun, half behind the far range \u00b7 sunset colour grade (code)",
+    "x": 790
+   },
+   {
+    "id": "clouds",
+    "file": "parallax/sunset/clouds.png",
+    "w": 1800,
+    "h": 260,
+    "y": 110,
+    "factor": 0.05,
+    "auto_px_s": -10,
+    "loop_x": true,
+    "note": "3 soft clouds side by side (600 px each), loops \u00b7 sunset colour grade (code)"
+   },
+   {
+    "id": "far",
+    "file": "parallax/sunset/far.png",
+    "w": 1072,
+    "h": 470,
+    "y": 140,
+    "factor": 0.1,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "pale far mountain range (AI) \u00b7 sunset colour grade (code)"
+   },
+   {
+    "id": "haze_far",
+    "file": "parallax/sunset/haze_far.png",
+    "w": 1024,
+    "h": 300,
+    "y": 440,
+    "factor": 0.15,
+    "auto_px_s": -6,
+    "loop_x": true,
+    "note": "code snow haze, loops (period 1024) \u00b7 sunset colour grade (code)"
+   },
+   {
+    "id": "near",
+    "file": "parallax/sunset/near.png",
+    "w": 1138,
+    "h": 520,
+    "y": 230,
+    "factor": 0.25,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "near snowy mountain range (AI) \u00b7 sunset colour grade (code)"
+   },
+   {
+    "id": "haze_near",
+    "file": "parallax/sunset/haze_near.png",
+    "w": 1024,
+    "h": 330,
+    "y": 560,
+    "factor": 0.3,
+    "auto_px_s": -12,
+    "loop_x": true,
+    "note": "code snow haze, loops (period 1024) \u00b7 sunset colour grade (code)"
+   },
+   {
+    "id": "forest",
+    "file": "parallax/sunset/forest.png",
+    "w": 1218,
+    "h": 330,
+    "y": 460,
+    "factor": 0.5,
+    "auto_px_s": 0,
+    "loop_x": true,
+    "note": "snowy pine forest band (AI) \u00b7 sunset colour grade (code)",
+    "fill_below": "#b996b5"
+   }
+  ],
+  "note": "same layers, factors and loop widths as parallax.json; colours graded by tools/make_para.py"
+ },
+ "chunks": {
+  "file": "chunks.json",
+  "joint": "first/last column solid from row 8 down; surface y = 8 tiles",
+  "names": [
+   "start",
+   "hill_22",
+   "peak_45",
+   "ice_lake",
+   "icicle_cave",
+   "ice_arch",
+   "spring_gap",
+   "plank_spikes",
+   "ice_steps",
+   "valley"
+  ]
+ }
+}

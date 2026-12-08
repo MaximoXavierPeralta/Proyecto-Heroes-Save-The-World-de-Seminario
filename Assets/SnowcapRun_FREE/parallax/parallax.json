@@ -1,0 +1,100 @@
+{
+ "base": [
+  1920,
+  1080
+ ],
+ "order": "back to front",
+ "layers": [
+  {
+   "id": "sky",
+   "file": "parallax/sky.png",
+   "w": 512,
+   "h": 1080,
+   "y": 0,
+   "factor": 0,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "code gradient, tile horizontally, 512 wide"
+  },
+  {
+   "id": "sun",
+   "file": "parallax/sun.png",
+   "w": 760,
+   "h": 760,
+   "y": -120,
+   "factor": 0.02,
+   "auto_px_s": 0,
+   "loop_x": false,
+   "note": "soft winter sun glow (light from the top-left), place x\u2248-80",
+   "x": -80
+  },
+  {
+   "id": "clouds",
+   "file": "parallax/clouds.png",
+   "w": 1800,
+   "h": 260,
+   "y": 110,
+   "factor": 0.05,
+   "auto_px_s": -10,
+   "loop_x": true,
+   "note": "3 soft clouds side by side (600 px each), loops"
+  },
+  {
+   "id": "far",
+   "file": "parallax/far.png",
+   "w": 1072,
+   "h": 470,
+   "y": 140,
+   "factor": 0.1,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "pale far mountain range (AI)"
+  },
+  {
+   "id": "haze_far",
+   "file": "parallax/haze_far.png",
+   "w": 1024,
+   "h": 300,
+   "y": 440,
+   "factor": 0.15,
+   "auto_px_s": -6,
+   "loop_x": true,
+   "note": "code snow haze, loops (period 1024)"
+  },
+  {
+   "id": "near",
+   "file": "parallax/near.png",
+   "w": 1138,
+   "h": 520,
+   "y": 230,
+   "factor": 0.25,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "near snowy mountain range (AI)"
+  },
+  {
+   "id": "haze_near",
+   "file": "parallax/haze_near.png",
+   "w": 1024,
+   "h": 330,
+   "y": 560,
+   "factor": 0.3,
+   "auto_px_s": -12,
+   "loop_x": true,
+   "note": "code snow haze, loops (period 1024)"
+  },
+  {
+   "id": "forest",
+   "file": "parallax/forest.png",
+   "w": 1218,
+   "h": 330,
+   "y": 460,
+   "factor": 0.5,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "snowy pine forest band (AI)",
+   "fill_below": "#e6edf7"
+  }
+ ],
+ "note": "x_screen = -camera_x * factor (+ auto_px_s * t); layers loop horizontally; snowfall + wind are code FX in front of the forest (see fx.json)"
+}

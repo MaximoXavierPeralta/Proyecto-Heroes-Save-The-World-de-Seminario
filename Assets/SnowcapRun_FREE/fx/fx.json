@@ -1,0 +1,67 @@
+{
+ "snowflakes": {
+  "file": "fx/snowflakes@{size}.png",
+  "frames": 4,
+  "cell": 32,
+  "fps": 0,
+  "loop": false,
+  "anchor": "centre",
+  "note": "4 static particles; lab: 3 depth layers, size 0.4-1.2, fall 30-110 px/s, sway, wind adds vx"
+ },
+ "snow_puff": {
+  "file": "fx/snow_puff@{size}.png",
+  "frames": 8,
+  "cell": 128,
+  "fps": 18,
+  "loop": false,
+  "anchor": "bottom_centre",
+  "note": "landing / skid; anchor = feet"
+ },
+ "ice_shatter": {
+  "file": "fx/ice_shatter@{size}.png",
+  "frames": 8,
+  "cell": 128,
+  "fps": 16,
+  "loop": false,
+  "anchor": "centre",
+  "note": "icicle hit / ice block break"
+ },
+ "wind_streak": {
+  "file": "fx/wind_streak@{size}.png",
+  "frames": 8,
+  "cell": [
+   256,
+   128
+  ],
+  "fps": 12,
+  "loop": false,
+  "anchor": "centre",
+  "note": "gust line; spawn several, move with the wind speed"
+ },
+ "sparkle": {
+  "file": "fx/sparkle@{size}.png",
+  "frames": 6,
+  "cell": 64,
+  "fps": 18,
+  "loop": false,
+  "anchor": "centre",
+  "note": "pickup"
+ },
+ "coin_spin": {
+  "file": "fx/coin_spin@{size}.png",
+  "frames": 8,
+  "cell": 128,
+  "fps": 12,
+  "loop": true,
+  "anchor": "centre",
+  "note": "painted coin icon squashed in x"
+ },
+ "lantern_glow": {
+  "file": "fx/lantern_glow@{size}.png",
+  "frames": 1,
+  "cell": 256,
+  "anchor": "centre",
+  "blend": "screen",
+  "note": "centre it on props.lantern.light_px"
+ }
+}

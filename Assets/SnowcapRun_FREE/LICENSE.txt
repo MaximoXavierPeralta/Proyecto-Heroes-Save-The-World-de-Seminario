@@ -1,0 +1,9 @@
+Snowcap Run – license (FREE)
+
+You may use these assets in free and commercial games and apps, modified or not. Credit appreciated, not required.
+You may not resell or redistribute the assets themselves (alone or in another asset pack), or claim them as your own.
+
+How it was made: the surfaces of the rock/ice/snow textures, props, traps, icons and three parallax layers were painted
+with AI image generation (ChatGPT and Gemini) over our own grey-box layouts. The grid, 47-blob/16-mask autotile, slope
+cutting and polygon hitboxes, runner chunks, cutting, anchors, banner text, animated FX, code-drawn sky/sun/clouds/haze,
+the sunset colour grade, JSON, Tiled/Godot files and the demo are our own work.

@@ -1,0 +1,2 @@
+Snowcap Run LITE is coming to the same itch page as a paid file ("if you pay $X or more").
+It contains everything in FREE (same file names and anchors) plus more materials, props, icons, FX, chunks and a Godot runner scene.

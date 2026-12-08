@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snowcap Run – winter platformer kit lab</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #dfe9f5; --ink: #22304a; --panel: #ffffffcc; --accent: #2f8fc4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+  header { padding: 14px 16px 6px; max-width: 1312px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  header p { margin: 0; color: #4a5a78; }
+  .wrap { max-width: 1312px; margin: 0 auto; padding: 8px 16px 24px; }
+  canvas { width: 100%; height: auto; display: block; border-radius: 14px; background: #a9c6e8; box-shadow: 0 6px 24px #2a3c6022; touch-action: none; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0; padding: 10px 12px; background: var(--panel); border-radius: 12px; }
+  .bar label { display: flex; gap: 6px; align-items: center; cursor: pointer; user-select: none; }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 7px 14px; background: var(--accent); color: #fff; cursor: pointer; }
+  .keys { color: #4a5a78; font-size: 14px; }
+  .touch { display: none; gap: 12px; justify-content: space-between; margin-top: 10px; }
+  .touch button { font-size: 26px; width: 84px; height: 64px; background: #2f4f7acc; }
+  .touch button.on { background: var(--accent); }
+  @media (pointer: coarse) { .touch { display: flex; } }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Snowcap Run · HD 2D platformer winter kit · FREE demo</h1>
+  <p>Endless runner made of 10 chunks that join anywhere · 45° and 22.5° slopes + ceiling slopes · ski-jump ramps · power-ups (magnet, shield, boost) · distance posts · slippery ice · cracked ice that falls · icicles that crack, fall and shatter · springs · checkpoint flags · snowfall + wind gusts · 8 parallax layers, day or sunset. The grey figure only shows the player's size.</p>
+</header>
+<div class="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="touch"><div><button data-k="l">◀</button> <button data-k="r">▶</button></div><button data-k="j">⤒</button></div>
+  <div class="bar">
+    <label><input type="checkbox" id="runner"> Runner mode (auto-run, tap / Space to jump)</label>
+    <label><input type="checkbox" id="wind" checked> Wind gusts</label>
+    <label><input type="checkbox" id="snow" checked> Snowfall</label>
+    <label><input type="checkbox" id="sunset"> Sunset</label>
+    <label><input type="checkbox" id="boxes"> Hitboxes (G)</label>
+    <label><input type="checkbox" id="seams"> Chunk seams</label>
+    <label><input type="checkbox" id="order"> Chunks in order</label>
+    <button id="resetBtn">Restart (R)</button>
+  </div>
+  <p class="keys">← → / A D move · Space / Z / ↑ jump (hold for higher) · ↓ + jump drops through a plank · R restart · G hitboxes. Ice is slippery when you steer yourself (runner mode off).</p>
+</div>
+<script>window.ASSET_BASE = '../'; window.KIT_V = 4;</script>
+<script src="lab.js?v=4"></script>
+</body>
+</html>

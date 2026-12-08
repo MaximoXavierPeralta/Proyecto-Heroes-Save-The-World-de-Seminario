@@ -1,0 +1,101 @@
+{
+ "base": [
+  1920,
+  1080
+ ],
+ "order": "back to front",
+ "variant": "sunset",
+ "layers": [
+  {
+   "id": "sky",
+   "file": "parallax/sunset/sky.png",
+   "w": 512,
+   "h": 1080,
+   "y": 0,
+   "factor": 0,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "code gradient, tile horizontally, 512 wide \u00b7 sunset colour grade (code)"
+  },
+  {
+   "id": "sun",
+   "file": "parallax/sunset/sun.png",
+   "w": 900,
+   "h": 900,
+   "y": -120,
+   "factor": 0.02,
+   "auto_px_s": 0,
+   "loop_x": false,
+   "note": "low orange sun, half behind the far range \u00b7 sunset colour grade (code)",
+   "x": 790
+  },
+  {
+   "id": "clouds",
+   "file": "parallax/sunset/clouds.png",
+   "w": 1800,
+   "h": 260,
+   "y": 110,
+   "factor": 0.05,
+   "auto_px_s": -10,
+   "loop_x": true,
+   "note": "3 soft clouds side by side (600 px each), loops \u00b7 sunset colour grade (code)"
+  },
+  {
+   "id": "far",
+   "file": "parallax/sunset/far.png",
+   "w": 1072,
+   "h": 470,
+   "y": 140,
+   "factor": 0.1,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "pale far mountain range (AI) \u00b7 sunset colour grade (code)"
+  },
+  {
+   "id": "haze_far",
+   "file": "parallax/sunset/haze_far.png",
+   "w": 1024,
+   "h": 300,
+   "y": 440,
+   "factor": 0.15,
+   "auto_px_s": -6,
+   "loop_x": true,
+   "note": "code snow haze, loops (period 1024) \u00b7 sunset colour grade (code)"
+  },
+  {
+   "id": "near",
+   "file": "parallax/sunset/near.png",
+   "w": 1138,
+   "h": 520,
+   "y": 230,
+   "factor": 0.25,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "near snowy mountain range (AI) \u00b7 sunset colour grade (code)"
+  },
+  {
+   "id": "haze_near",
+   "file": "parallax/sunset/haze_near.png",
+   "w": 1024,
+   "h": 330,
+   "y": 560,
+   "factor": 0.3,
+   "auto_px_s": -12,
+   "loop_x": true,
+   "note": "code snow haze, loops (period 1024) \u00b7 sunset colour grade (code)"
+  },
+  {
+   "id": "forest",
+   "file": "parallax/sunset/forest.png",
+   "w": 1218,
+   "h": 330,
+   "y": 460,
+   "factor": 0.5,
+   "auto_px_s": 0,
+   "loop_x": true,
+   "note": "snowy pine forest band (AI) \u00b7 sunset colour grade (code)",
+   "fill_below": "#b996b5"
+  }
+ ],
+ "note": "same layers, factors and loop widths as parallax.json; colours graded by tools/make_para.py"
+}

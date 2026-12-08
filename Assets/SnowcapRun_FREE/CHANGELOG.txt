@@ -1,0 +1,11 @@
+Snowcap Run FREE – changelog
+
+v1.1 (2026-11-17)
+  - Godot: winter_tileset.tres now uses paths relative to the .tres, so the pack folder can sit anywhere
+    under res:// (v1.0 needed res://winter_kit/).
+  - Godot: new winter_tileset@128.tres for the 128 px art (polygons and sizes x2).
+  - README: how slopes work with terrain painting in Tiled/Godot, Tiled terrain-brush tips.
+  - Tested in Tiled 1.12.2 and Godot 4.7.2 (47/47 snow, 16/16 ice, 0 seams). No art changed.
+
+v1.0 (2026-11-17)
+  - First release.
