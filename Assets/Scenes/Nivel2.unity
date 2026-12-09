@@ -704,8 +704,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 649bbb56a7dc8754783468af66dffbe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatHealth2D
-  maxHealth: 500
-  currentHealth: 500
+  maxHealth: 1300
+  currentHealth: 1300
   invincibilityTime: 0.3
   flashDuration: 0.1
   deathDelay: 1

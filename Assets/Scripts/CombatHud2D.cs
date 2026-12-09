@@ -14,8 +14,11 @@ public class CombatHud2D : MonoBehaviour
     private Image bossFill;
     private TextMeshProUGUI playerValue;
     private TextMeshProUGUI bossValue;
+    private TextMeshProUGUI bossTitleText;
     private CombatHealth2D playerHealthSource;
     private CombatHealth2D bossHealthSource;
+    private CombatHealth2D[] phaseOneHealthSources = new CombatHealth2D[0];
+    private bool inPhaseOne;
     private bool resultShown;
     private bool pauseMenuOpen;
     private bool modalBuilding;
@@ -23,7 +26,10 @@ public class CombatHud2D : MonoBehaviour
     private Texture2D blurredResultTexture;
     private Sprite blurredResultSprite;
 
-    public void Initialize(CombatHealth2D playerHealth, CombatHealth2D bossHealth)
+    public void Initialize(
+        CombatHealth2D playerHealth,
+        CombatHealth2D bossHealth,
+        CombatHealth2D[] phaseOneEnemies = null)
     {
         Canvas canvas = gameObject.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
@@ -50,6 +56,14 @@ public class CombatHud2D : MonoBehaviour
             return;
         }
 
+        string sceneNameHud = SceneManager.GetActiveScene().name;
+        string bossTitle = sceneNameHud == "Nivel3"
+            ? "REY DEMONIO: CTHULHU"
+            : sceneNameHud == "Nivel2"
+                ? "JEFE: GUARDIÁN DE ESCARCHA"
+                : "JEFE: SLIME DEMONIACO";
+
+        TextMeshProUGUI unusedTitle;
         BuildBar(
             "Player Health HUD",
             new Vector2(1f, 1f),
@@ -63,10 +77,8 @@ public class CombatHud2D : MonoBehaviour
             over,
             out playerFill,
             out playerValue,
-            out playerPanel);
-
-        string sceneNameHud = SceneManager.GetActiveScene().name;
-        string bossTitle = sceneNameHud == "Nivel2" ? "JEFE: GUARDIÁN DE ESCARCHA" : "JEFE: SLIME DEMONIACO";
+            out playerPanel,
+            out unusedTitle);
 
         BuildBar(
             "Boss Health HUD",
@@ -81,17 +93,53 @@ public class CombatHud2D : MonoBehaviour
             over,
             out bossFill,
             out bossValue,
-            out bossPanel);
+            out bossPanel,
+            out bossTitleText);
 
         playerHealthSource = playerHealth;
         bossHealthSource = bossHealth;
         playerHealth.HealthChanged += UpdatePlayerHealth;
         playerHealth.Died += OnPlayerDied;
-        bossHealth.HealthChanged += UpdateBossHealth;
+        bossHealth.HealthChanged += OnFinalBossHealthChanged;
         bossHealth.Died += OnBossDied;
 
         UpdatePlayerHealth(playerHealth.CurrentHealth, playerHealth.MaxHealth);
-        UpdateBossHealth(bossHealth.CurrentHealth, bossHealth.MaxHealth);
+
+        if (phaseOneEnemies != null && phaseOneEnemies.Length > 0)
+        {
+            inPhaseOne = true;
+            phaseOneHealthSources = phaseOneEnemies;
+            for (int i = 0; i < phaseOneHealthSources.Length; i++)
+            {
+                if (phaseOneHealthSources[i] != null)
+                {
+                    phaseOneHealthSources[i].HealthChanged += OnPhaseOneHealthChanged;
+                    phaseOneHealthSources[i].Died += OnPhaseOneEnemyDied;
+                }
+            }
+            UpdatePhaseOneBar();
+        }
+        else
+        {
+            inPhaseOne = false;
+            UpdateBossHealth(bossHealth.CurrentHealth, bossHealth.MaxHealth);
+        }
+    }
+
+    public void EnterPhaseTwo(string phaseTwoTitle, CombatHealth2D finalBossHealth)
+    {
+        inPhaseOne = false;
+        UnsubscribePhaseOne();
+
+        if (bossTitleText != null && !string.IsNullOrEmpty(phaseTwoTitle))
+        {
+            bossTitleText.text = phaseTwoTitle;
+        }
+
+        if (finalBossHealth != null)
+        {
+            UpdateBossHealth(finalBossHealth.CurrentHealth, finalBossHealth.MaxHealth);
+        }
     }
 
     private void BuildBar(
@@ -107,7 +155,8 @@ public class CombatHud2D : MonoBehaviour
         Sprite overSprite,
         out Image fillImage,
         out TextMeshProUGUI valueText,
-        out RectTransform barPanel)
+        out RectTransform barPanel,
+        out TextMeshProUGUI titleText)
     {
         GameObject root = new GameObject(objectName, typeof(RectTransform));
         root.transform.SetParent(transform, false);
@@ -119,7 +168,7 @@ public class CombatHud2D : MonoBehaviour
         rootRect.anchoredPosition = anchoredPosition;
         rootRect.sizeDelta = new Vector2(width, height);
 
-        CreateText(
+        titleText = CreateText(
             "Title",
             rootRect,
             title,
@@ -221,6 +270,63 @@ public class CombatHud2D : MonoBehaviour
         playerValue.text = current + " / " + maximum;
     }
 
+    private void OnFinalBossHealthChanged(int current, int maximum)
+    {
+        if (inPhaseOne)
+        {
+            return;
+        }
+
+        UpdateBossHealth(current, maximum);
+    }
+
+    private void OnPhaseOneHealthChanged(int current, int maximum)
+    {
+        if (inPhaseOne)
+        {
+            UpdatePhaseOneBar();
+        }
+    }
+
+    private void OnPhaseOneEnemyDied()
+    {
+        if (inPhaseOne)
+        {
+            UpdatePhaseOneBar();
+        }
+    }
+
+    private void UpdatePhaseOneBar()
+    {
+        int totalCurrent = 0;
+        int totalMax = 0;
+        int aliveCount = 0;
+        int totalCount = phaseOneHealthSources.Length;
+
+        for (int i = 0; i < phaseOneHealthSources.Length; i++)
+        {
+            CombatHealth2D h = phaseOneHealthSources[i];
+            if (h == null)
+            {
+                continue;
+            }
+
+            totalCurrent += Mathf.Max(0, h.CurrentHealth);
+            totalMax += Mathf.Max(1, h.MaxHealth);
+            if (!h.IsDead)
+            {
+                aliveCount++;
+            }
+        }
+
+        if (bossTitleText != null)
+        {
+            bossTitleText.text = "FASE 1: DEMONIOS ALADOS (" + aliveCount + "/" + totalCount + ")";
+        }
+
+        UpdateBossHealth(totalCurrent, Mathf.Max(1, totalMax));
+    }
+
     private void UpdateBossHealth(int current, int maximum)
     {
         if (bossFill == null || bossValue == null)
@@ -253,7 +359,7 @@ public class CombatHud2D : MonoBehaviour
     private void OnBossDied()
     {
         string sceneName = SceneManager.GetActiveScene().name;
-        int levelNumber = sceneName == "Nivel2" ? 2 : 1;
+        int levelNumber = sceneName == "Nivel3" ? 3 : sceneName == "Nivel2" ? 2 : 1;
         GameProgression.CompleteLevel(levelNumber);
         StartCoroutine(ShowVictoryAfterBossDeath());
     }
@@ -265,6 +371,7 @@ public class CombatHud2D : MonoBehaviour
         {
             DemonSlimeBoss2D demonBoss = bossHealthSource.GetComponent<DemonSlimeBoss2D>();
             FrostGuardianBoss2D frostBoss = bossHealthSource.GetComponent<FrostGuardianBoss2D>();
+            CthulhuBoss2D cthulhuBoss = bossHealthSource.GetComponent<CthulhuBoss2D>();
             if (demonBoss != null)
             {
                 deathDuration = demonBoss.DeathAnimationDuration;
@@ -272,6 +379,10 @@ public class CombatHud2D : MonoBehaviour
             else if (frostBoss != null)
             {
                 deathDuration = frostBoss.DeathAnimationDuration;
+            }
+            else if (cthulhuBoss != null)
+            {
+                deathDuration = cthulhuBoss.DeathAnimationDuration;
             }
         }
 
@@ -431,9 +542,11 @@ public class CombatHud2D : MonoBehaviour
     private void CreateResultPanel(bool victory, RectTransform parent)
     {
         string sceneName = SceneManager.GetActiveScene().name;
-        string victoryMessage = sceneName == "Nivel2"
-            ? "La montaña nevada está a salvo"
-            : "El bosque está a salvo";
+        string victoryMessage = sceneName == "Nivel3"
+            ? "La cámara volcánica está a salvo"
+            : sceneName == "Nivel2"
+                ? "La montaña nevada está a salvo"
+                : "El bosque está a salvo";
         RectTransform panelRect = CreateStyledPanel(
             parent,
             victory ? "¡VICTORIA!" : "DERROTA",
@@ -441,11 +554,22 @@ public class CombatHud2D : MonoBehaviour
 
         if (victory)
         {
-            CreateResultButton(
-                "Siguiente nivel",
-                panelRect,
-                new Vector2(0f, 18f),
-                LoadNextLevel);
+            if (sceneName == "Nivel3")
+            {
+                CreateResultButton(
+                    "Jugar de nuevo",
+                    panelRect,
+                    new Vector2(0f, 18f),
+                    RetryLevel);
+            }
+            else
+            {
+                CreateResultButton(
+                    "Siguiente nivel",
+                    panelRect,
+                    new Vector2(0f, 18f),
+                    LoadNextLevel);
+            }
         }
         else
         {
@@ -613,7 +737,7 @@ public class CombatHud2D : MonoBehaviour
             return;
         }
 
-        if (sceneName == "SampleScene" || sceneName == "Nivel2")
+        if (sceneName == "SampleScene" || sceneName == "Nivel2" || sceneName == "Nivel3")
         {
             GameProgression.RequestLevelEntry(sceneName);
         }
@@ -632,11 +756,30 @@ public class CombatHud2D : MonoBehaviour
 
         if (bossHealthSource != null)
         {
-            bossHealthSource.HealthChanged -= UpdateBossHealth;
+            bossHealthSource.HealthChanged -= OnFinalBossHealthChanged;
             bossHealthSource.Died -= OnBossDied;
         }
 
+        UnsubscribePhaseOne();
+
         ReleaseBlurredBackground();
+    }
+
+    private void UnsubscribePhaseOne()
+    {
+        if (phaseOneHealthSources == null)
+        {
+            return;
+        }
+
+        for (int i = 0; i < phaseOneHealthSources.Length; i++)
+        {
+            if (phaseOneHealthSources[i] != null)
+            {
+                phaseOneHealthSources[i].HealthChanged -= OnPhaseOneHealthChanged;
+                phaseOneHealthSources[i].Died -= OnPhaseOneEnemyDied;
+            }
+        }
     }
 
     private void ReleaseBlurredBackground()

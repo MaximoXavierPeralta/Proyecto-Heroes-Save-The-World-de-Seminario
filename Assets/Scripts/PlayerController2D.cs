@@ -128,12 +128,19 @@ public class PlayerController2D : MonoBehaviour
 
     public bool InitializeCharacterAnimations()
     {
-        if (animationsInitialized)
+        if (animationsInitialized && AreFramesValid(idleFrames) && spriteRenderer.sprite != null)
         {
+            spriteRenderer.enabled = true;
             return true;
         }
 
+        animationsInitialized = false;
         isWizard = GameProgression.IsWizardSelected;
+        spriteRenderer.enabled = true;
+        if (spriteRenderer.color.a <= 0.01f)
+        {
+            spriteRenderer.color = Color.white;
+        }
         spriteRenderer.sprite = null;
 
         if (isWizard)
@@ -170,10 +177,10 @@ public class PlayerController2D : MonoBehaviour
             spriteRenderer.sprite = idleFrames[0];
         }
 
-        if (idleFrames.Length == 0 || walkFrames.Length == 0 || runFrames.Length == 0 ||
-            jumpStartFrames.Length == 0 || jumpTransitionFrames.Length == 0 ||
-            jumpFallFrames.Length == 0 || hurtFrames.Length == 0 || deathFrames.Length == 0 ||
-            attack01Frames.Length == 0 || attack02Frames.Length == 0 || attack03Frames.Length == 0)
+        if (!AreFramesValid(idleFrames) || !AreFramesValid(walkFrames) || !AreFramesValid(runFrames) ||
+            !AreFramesValid(jumpStartFrames) || !AreFramesValid(jumpTransitionFrames) ||
+            !AreFramesValid(jumpFallFrames) || !AreFramesValid(hurtFrames) || !AreFramesValid(deathFrames) ||
+            !AreFramesValid(attack01Frames) || !AreFramesValid(attack02Frames) || !AreFramesValid(attack03Frames))
         {
             Debug.LogError("No se pudieron cargar todas las animaciones del personaje seleccionado.", this);
             return false;
@@ -404,6 +411,50 @@ public class PlayerController2D : MonoBehaviour
             return true;
         }
 
+        CthulhuBoss2D cthulhuBoss = FindFirstObjectByType<CthulhuBoss2D>();
+        if (cthulhuBoss != null && cthulhuBoss.IsAppeared)
+        {
+            bossTransform = cthulhuBoss.transform;
+            bossHealth = cthulhuBoss.GetComponent<CombatHealth2D>();
+            isAppeared = true;
+            return true;
+        }
+
+        FlyingDemonEnemy2D[] flyingDemons = FindObjectsByType<FlyingDemonEnemy2D>(FindObjectsSortMode.None);
+        FlyingDemonEnemy2D nearestDemon = null;
+        float bestDistance = float.MaxValue;
+        for (int i = 0; i < flyingDemons.Length; i++)
+        {
+            FlyingDemonEnemy2D demon = flyingDemons[i];
+            if (demon == null || demon.IsDead)
+            {
+                continue;
+            }
+
+            float dist = Mathf.Abs(demon.transform.position.x - transform.position.x);
+            if (dist < bestDistance)
+            {
+                bestDistance = dist;
+                nearestDemon = demon;
+            }
+        }
+
+        if (nearestDemon != null)
+        {
+            bossTransform = nearestDemon.transform;
+            bossHealth = nearestDemon.GetComponent<CombatHealth2D>();
+            isAppeared = true;
+            return true;
+        }
+
+        if (cthulhuBoss != null)
+        {
+            bossTransform = cthulhuBoss.transform;
+            bossHealth = cthulhuBoss.GetComponent<CombatHealth2D>();
+            isAppeared = cthulhuBoss.IsAppeared;
+            return true;
+        }
+
         bossTransform = null;
         bossHealth = null;
         isAppeared = false;
@@ -525,7 +576,7 @@ public class PlayerController2D : MonoBehaviour
                     ApplyAttackDamage();
                 }
 
-                spriteRenderer.sprite = currentAttackFrames[frame];
+                SetFrame(currentAttackFrames, frame);
                 return;
             }
 
@@ -588,6 +639,24 @@ public class PlayerController2D : MonoBehaviour
         deathTimer += Time.deltaTime;
         int frame = Mathf.FloorToInt(deathTimer * deathFramesPerSecond);
         SetFrame(deathFrames, Mathf.Min(frame, deathFrames.Length - 1));
+    }
+
+    private static bool AreFramesValid(Sprite[] frames)
+    {
+        if (frames == null || frames.Length == 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < frames.Length; i++)
+        {
+            if (frames[i] == null)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private void SetFrame(Sprite[] frames, int frame)

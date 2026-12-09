@@ -283,6 +283,11 @@ public class DemonSlimeBoss2D : MonoBehaviour
         if (bodyCollider != null)
         {
             bodyCollider.enabled = true;
+            Collider2D playerCollider = player != null ? player.GetComponent<Collider2D>() : null;
+            if (playerCollider != null)
+            {
+                Physics2D.IgnoreCollision(bodyCollider, playerCollider, true);
+            }
         }
 
         isAppearing = false;
@@ -337,6 +342,11 @@ public class DemonSlimeBoss2D : MonoBehaviour
         }
 
         Vector2 difference = player.position - transform.position;
+        if (difference.x * facingDirection < -0.55f)
+        {
+            return;
+        }
+
         float playerGroundDistance = Mathf.Abs(player.position.y - groundY);
         float horizontalReach = isLeapAttack ? meleeRange + 0.8f : meleeRange + 0.55f;
         if (Mathf.Abs(difference.x) > horizontalReach ||

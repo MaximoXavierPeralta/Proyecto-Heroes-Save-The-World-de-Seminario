@@ -5,6 +5,7 @@ public static class CombatSceneBootstrap
 {
     private const string Level1SceneName = "SampleScene";
     private const string Level2SceneName = "Nivel2";
+    private const string Level3SceneName = "Nivel3";
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetRuntimeState()
@@ -27,9 +28,20 @@ public static class CombatSceneBootstrap
         }
 
         string sceneName = scene.name;
-        if (sceneName != Level1SceneName && sceneName != Level2SceneName)
+        if (sceneName != Level1SceneName && sceneName != Level2SceneName && sceneName != Level3SceneName)
         {
             return;
+        }
+
+        if (sceneName == Level1SceneName && Object.FindFirstObjectByType<Level1ForestBackground2D>() == null)
+        {
+            GameObject bgRoot = new GameObject("Level 1 Forest Background");
+            bgRoot.AddComponent<Level1ForestBackground2D>();
+        }
+        else if (sceneName == Level3SceneName && Object.FindFirstObjectByType<Level3ChamberBackground2D>() == null)
+        {
+            GameObject bgRoot = new GameObject("Level 3 Chamber Background");
+            bgRoot.AddComponent<Level3ChamberBackground2D>();
         }
 
         GameProgression.ConsumeLevelEntryRequest(sceneName);
@@ -78,18 +90,40 @@ public static class CombatSceneBootstrap
             cameraBounds.ConfigureFollow(player.transform, levelBounds);
         }
 
-        CombatHealth2D bossHealth = InitializeBoss(player.transform, playerHealth, floorHeight);
+        CombatHealth2D[] phaseOneHealths = InitializePhaseOneEnemies(
+            sceneName,
+            player.transform,
+            playerHealth,
+            floorHeight);
+
+        CombatHealth2D bossHealth = InitializeBoss(
+            player.transform,
+            playerHealth,
+            floorHeight,
+            phaseOneHealths != null && phaseOneHealths.Length > 0);
         if (bossHealth == null)
         {
             Debug.LogError("CombatSceneBootstrap no encontró un jefe válido en la escena " + sceneName + ".");
             return;
         }
 
-        if (Object.FindFirstObjectByType<CombatHud2D>() == null)
+        CombatHud2D hud = Object.FindFirstObjectByType<CombatHud2D>();
+        if (hud == null)
         {
             GameObject hudObject = new GameObject("Combat HUD");
-            CombatHud2D hud = hudObject.AddComponent<CombatHud2D>();
-            hud.Initialize(playerHealth, bossHealth);
+            hud = hudObject.AddComponent<CombatHud2D>();
+            hud.Initialize(playerHealth, bossHealth, phaseOneHealths);
+        }
+
+        if (phaseOneHealths != null && phaseOneHealths.Length > 0)
+        {
+            CthulhuBoss2D cthulhuBoss = Object.FindFirstObjectByType<CthulhuBoss2D>();
+            if (cthulhuBoss != null && Object.FindFirstObjectByType<Level3Encounter2D>() == null)
+            {
+                GameObject encounterObj = new GameObject("Level 3 Encounter");
+                Level3Encounter2D encounter = encounterObj.AddComponent<Level3Encounter2D>();
+                encounter.Initialize(phaseOneHealths, cthulhuBoss, bossHealth, hud);
+            }
         }
     }
 
@@ -108,15 +142,45 @@ public static class CombatSceneBootstrap
         return null;
     }
 
-    private static CombatHealth2D InitializeBoss(
+    private static CombatHealth2D[] InitializePhaseOneEnemies(
+        string sceneName,
         Transform playerTransform,
         CombatHealth2D playerHealth,
         float floorHeight)
     {
+        if (sceneName != Level3SceneName)
+        {
+            return null;
+        }
+
+        FlyingDemonEnemy2D[] demons = Object.FindObjectsByType<FlyingDemonEnemy2D>(FindObjectsSortMode.None);
+        if (demons == null || demons.Length == 0)
+        {
+            return null;
+        }
+
+        System.Array.Sort(demons, (a, b) => string.CompareOrdinal(a.gameObject.name, b.gameObject.name));
+        CombatHealth2D[] demonHealths = new CombatHealth2D[demons.Length];
+        for (int i = 0; i < demons.Length; i++)
+        {
+            CombatHealth2D demonHealth = EnsureHealth(demons[i].gameObject, 120);
+            demons[i].Initialize(playerTransform, playerHealth, floorHeight, i * 0.85f);
+            demonHealths[i] = demonHealth;
+        }
+
+        return demonHealths;
+    }
+
+    private static CombatHealth2D InitializeBoss(
+        Transform playerTransform,
+        CombatHealth2D playerHealth,
+        float floorHeight,
+        bool waitForPhaseTwo)
+    {
         DemonSlimeBoss2D demonBoss = Object.FindFirstObjectByType<DemonSlimeBoss2D>();
         if (demonBoss != null)
         {
-            CombatHealth2D bossHealth = EnsureHealth(demonBoss.gameObject, 500);
+            CombatHealth2D bossHealth = EnsureHealth(demonBoss.gameObject, 1000);
             demonBoss.Initialize(playerTransform, playerHealth, floorHeight);
             return bossHealth;
         }
@@ -124,8 +188,16 @@ public static class CombatSceneBootstrap
         FrostGuardianBoss2D frostBoss = Object.FindFirstObjectByType<FrostGuardianBoss2D>();
         if (frostBoss != null)
         {
-            CombatHealth2D bossHealth = EnsureHealth(frostBoss.gameObject, 500);
+            CombatHealth2D bossHealth = EnsureHealth(frostBoss.gameObject, 1300);
             frostBoss.Initialize(playerTransform, playerHealth, floorHeight);
+            return bossHealth;
+        }
+
+        CthulhuBoss2D cthulhuBoss = Object.FindFirstObjectByType<CthulhuBoss2D>();
+        if (cthulhuBoss != null)
+        {
+            CombatHealth2D bossHealth = EnsureHealth(cthulhuBoss.gameObject, 1700);
+            cthulhuBoss.Initialize(playerTransform, playerHealth, floorHeight, waitForPhaseTwo);
             return bossHealth;
         }
 

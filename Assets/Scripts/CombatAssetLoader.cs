@@ -6,6 +6,30 @@ public static class CombatAssetLoader
     private static readonly Dictionary<string, Sprite[]> horizontalStripCache =
         new Dictionary<string, Sprite[]>();
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetCache()
+    {
+        horizontalStripCache.Clear();
+    }
+
+    private static bool AreCachedSpritesValid(Sprite[] frames)
+    {
+        if (frames == null || frames.Length == 0)
+        {
+            return false;
+        }
+
+        for (int i = 0; i < frames.Length; i++)
+        {
+            if (frames[i] == null || frames[i].texture == null)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     public static Sprite[] LoadHorizontalStrip(string resourcePath, int frameWidth, int frameHeight, float pixelsPerUnit)
     {
         Texture2D texture = Resources.Load<Texture2D>(resourcePath);
@@ -49,7 +73,12 @@ public static class CombatAssetLoader
         Sprite[] cachedFrames;
         if (horizontalStripCache.TryGetValue(cacheKey, out cachedFrames))
         {
-            return cachedFrames;
+            if (AreCachedSpritesValid(cachedFrames))
+            {
+                return cachedFrames;
+            }
+
+            horizontalStripCache.Remove(cacheKey);
         }
 
         Texture2D texture = Resources.Load<Texture2D>(resourcePath);
