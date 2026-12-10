@@ -68,6 +68,10 @@ public class MenuController : MonoBehaviour
         settingsButton.onClick.AddListener(ShowSettings);
         exitButton.onClick.RemoveAllListeners();
         exitButton.onClick.AddListener(Application.Quit);
+        EnsureButtonSound(playButton);
+        EnsureButtonSound(levelsButton);
+        EnsureButtonSound(settingsButton);
+        EnsureButtonSound(exitButton);
         CreateAnimatedGameTitle();
     }
 
@@ -82,6 +86,14 @@ public class MenuController : MonoBehaviour
         }
 
         return null;
+    }
+
+    private static void EnsureButtonSound(Button button)
+    {
+        if (button != null && button.GetComponent<UiButtonSound2D>() == null)
+        {
+            button.gameObject.AddComponent<UiButtonSound2D>();
+        }
     }
 
     private void PositionButton(Button button, Vector2 position, Vector2 size)
@@ -107,6 +119,7 @@ public class MenuController : MonoBehaviour
         text.text = label;
         text.fontSize = templateText.fontSize;
         text.color = templateText.color;
+        EnsureButtonSound(button);
         return button;
     }
 
@@ -261,13 +274,19 @@ public class MenuController : MonoBehaviour
             new Vector2(280, 55),
             delegate { ShowCharacterSelection(0, SelectionSource.Settings); });
 
+        CreatePanelButton(
+            "CRÉDITOS",
+            new Vector2(0, -46),
+            new Vector2(280, 55),
+            delegate { CreditsScreen.Show(); });
+
         Button unlockButton = CreatePanelButton(
             allUnlocked ? "NIVELES DESBLOQUEADOS" : "DESBLOQUEAR LOS 3 NIVELES",
-            new Vector2(0, -55),
+            new Vector2(0, -112),
             new Vector2(290, 60),
             UnlockAllLevels);
         unlockButton.interactable = !allUnlocked;
-        CreatePanelButton("VOLVER", new Vector2(0, -135), new Vector2(190, 55), ClosePanel);
+        CreatePanelButton("VOLVER", new Vector2(0, -178), new Vector2(190, 55), ClosePanel);
     }
 
     private void ShowCharacterSelection(int levelToLoad, SelectionSource source)
@@ -315,7 +334,7 @@ public class MenuController : MonoBehaviour
         }
 
         CreatePanelLabel("200 HP - ESPADA - SALTO", new Vector2(-140, -22), new Vector2(250, 34), 14);
-        CreatePanelLabel("100 HP - MAGIA A DISTANCIA", new Vector2(140, -22), new Vector2(250, 34), 14);
+        CreatePanelLabel("150 HP - MAGIA A DISTANCIA", new Vector2(140, -22), new Vector2(250, 34), 14);
 
         Button knightButton = CreatePanelButton(
             GameProgression.IsKnightSelected ? "ACTUAL" : "ELEGIR",
@@ -575,6 +594,7 @@ public class MenuController : MonoBehaviour
 
         GameProgression.SaveCurrentLevel(level);
         GameProgression.RequestLevelEntry(levelScenes[level - 1]);
+        LoadingScreen.Show();
         SceneManager.LoadScene(levelScenes[level - 1]);
     }
 }

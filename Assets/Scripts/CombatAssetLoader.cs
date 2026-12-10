@@ -133,7 +133,8 @@ public static class CombatAssetLoader
 
             if (maxX < minX || maxY < minY)
             {
-                Debug.LogError("Fotograma vacio en la hoja de sprites: " + resourcePath, texture);
+                // Un fotograma totalmente transparente es valido en hojas recortadas:
+                // se omite sin ruido en consola.
                 continue;
             }
 
@@ -149,6 +150,12 @@ public static class CombatAssetLoader
                 frameRect,
                 new Vector2(horizontalPivot, 0f),
                 pixelsPerUnit));
+        }
+
+        if (frames.Count == 0)
+        {
+            Debug.LogError("La hoja de sprites no tiene ningun fotograma visible: " + resourcePath, texture);
+            return new Sprite[0];
         }
 
         cachedFrames = frames.ToArray();

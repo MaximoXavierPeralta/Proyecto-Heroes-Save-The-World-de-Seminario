@@ -24,20 +24,42 @@ public static class GameFontBootstrap
     private static void Initialize()
     {
         legacyFont = Resources.Load<Font>("Fonts/BoldPixels");
+
+        // El asset se genera desde el Editor (Tools > Generar fuente pixel BoldPixels SDF).
+        // Al estar serializado, su material guarda la referencia al shader de TextMeshPro y
+        // ese shader también termina incluido en el build.
+        textMeshProFont = Resources.Load<TMP_FontAsset>("Fonts/BoldPixels SDF");
+        if (textMeshProFont == null)
+        {
+            textMeshProFont = CreateRuntimeFontAsset();
+        }
+
+        if (textMeshProFont == null)
+        {
+            Debug.LogError("No se pudo preparar la fuente TMP de BoldPixels.");
+            return;
+        }
+
+        TMP_Settings.defaultFontAsset = textMeshProFont;
+        SceneManager.sceneLoaded += ApplyFontsToScene;
+    }
+
+    private static TMP_FontAsset CreateRuntimeFontAsset()
+    {
         if (legacyFont == null)
         {
             Debug.LogError("No se pudo cargar Assets/Resources/Fonts/BoldPixels.ttf.");
-            return;
+            return null;
         }
 
         FontEngineError fontEngineError = FontEngine.InitializeFontEngine();
         if (fontEngineError != FontEngineError.Success)
         {
             Debug.LogError("No se pudo inicializar el motor de fuentes: " + fontEngineError + ".");
-            return;
+            return null;
         }
 
-        textMeshProFont = TMP_FontAsset.CreateFontAsset(
+        TMP_FontAsset font = TMP_FontAsset.CreateFontAsset(
             legacyFont,
             32,
             1,
@@ -46,14 +68,14 @@ public static class GameFontBootstrap
             1024,
             AtlasPopulationMode.Dynamic,
             true);
-        if (textMeshProFont == null)
+        if (font == null)
         {
             Debug.LogError("No se pudo crear la fuente TMP de BoldPixels.");
-            return;
+            return null;
         }
 
-        textMeshProFont.name = "BoldPixels Runtime Bitmap";
-        foreach (Texture2D atlas in textMeshProFont.atlasTextures)
+        font.name = "BoldPixels Runtime Bitmap";
+        foreach (Texture2D atlas in font.atlasTextures)
         {
             if (atlas != null)
             {
@@ -62,8 +84,7 @@ public static class GameFontBootstrap
             }
         }
 
-        TMP_Settings.defaultFontAsset = textMeshProFont;
-        SceneManager.sceneLoaded += ApplyFontsToScene;
+        return font;
     }
 
     private static void ApplyFontsToScene(Scene scene, LoadSceneMode mode)

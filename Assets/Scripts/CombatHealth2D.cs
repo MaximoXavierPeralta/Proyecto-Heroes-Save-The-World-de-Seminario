@@ -114,6 +114,11 @@ public class CombatHealth2D : MonoBehaviour, IDamageable2D
             }
         }
 
+        if (isPlayer)
+        {
+            GameAudio.PlaySfx(GameAudio.PlayerHurt, 0.8f);
+        }
+
         Damaged?.Invoke(damage);
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
 

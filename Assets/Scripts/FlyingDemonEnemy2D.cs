@@ -6,6 +6,7 @@ public class FlyingDemonEnemy2D : MonoBehaviour
     [SerializeField] private float hoverHeight = 1.05f;
     [SerializeField] private float preferredRange = 4.5f;
     [SerializeField] private float meleeRange = 1.65f;
+    [SerializeField] private float screenEdgeMargin = 0.6f;
     [SerializeField] private float attackInterval = 2.2f;
     [SerializeField] private float initialAttackDelay = 0.9f;
     [SerializeField] private float projectileSpeed = 6.4f;
@@ -129,7 +130,46 @@ public class FlyingDemonEnemy2D : MonoBehaviour
             vx = -facingDirection * (moveSpeed * 0.55f);
         }
 
+        vx = ClampHorizontalVelocity(vx);
         body.linearVelocity = new Vector2(vx, verticalVel);
+    }
+
+    private float ClampHorizontalVelocity(float vx)
+    {
+        Camera camera = Camera.main;
+        if (camera == null || !camera.orthographic)
+        {
+            return vx;
+        }
+
+        float halfWidth = camera.orthographicSize * camera.aspect;
+        float minX = camera.transform.position.x - halfWidth + screenEdgeMargin;
+        float maxX = camera.transform.position.x + halfWidth - screenEdgeMargin;
+        if (minX > maxX)
+        {
+            return vx;
+        }
+
+        float currentX = body.position.x;
+        if (currentX <= minX && vx < 0f)
+        {
+            return 0f;
+        }
+
+        if (currentX >= maxX && vx > 0f)
+        {
+            return 0f;
+        }
+
+        float clampedX = Mathf.Clamp(currentX, minX, maxX);
+        if (!Mathf.Approximately(clampedX, currentX))
+        {
+            Vector2 position = body.position;
+            position.x = clampedX;
+            body.position = position;
+        }
+
+        return vx;
     }
 
     private void Update()
@@ -193,6 +233,7 @@ public class FlyingDemonEnemy2D : MonoBehaviour
         attackTriggered = false;
         attackTimer = 0f;
         attackDuration = attackFrames.Length / animationFramesPerSecond;
+        GameAudio.PlaySfx(GameAudio.DemonAttack, 0.7f);
     }
 
     private void UpdateAttackAnimation()
@@ -266,6 +307,7 @@ public class FlyingDemonEnemy2D : MonoBehaviour
         isAttacking = false;
         hurtTimer = 0f;
         deathTimer = 0f;
+        GameAudio.PlaySfx(GameAudio.DemonDeath, 0.7f);
 
         if (bodyCollider != null)
         {

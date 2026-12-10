@@ -123,6 +123,7 @@ public class CombatHud2D : MonoBehaviour
         {
             inPhaseOne = false;
             UpdateBossHealth(bossHealth.CurrentHealth, bossHealth.MaxHealth);
+            ShowBossIntro(BossIntroName(sceneNameHud), BossIntroEpithet(sceneNameHud));
         }
     }
 
@@ -140,6 +141,117 @@ public class CombatHud2D : MonoBehaviour
         {
             UpdateBossHealth(finalBossHealth.CurrentHealth, finalBossHealth.MaxHealth);
         }
+
+        string phaseTwoScene = SceneManager.GetActiveScene().name;
+        ShowBossIntro(BossIntroName(phaseTwoScene), BossIntroEpithet(phaseTwoScene));
+    }
+
+    private static string BossIntroName(string sceneName)
+    {
+        if (sceneName == "Nivel3")
+        {
+            return "CTHULHU, REY DEMONIO";
+        }
+
+        if (sceneName == "Nivel2")
+        {
+            return "GUARDIÁN DE ESCARCHA";
+        }
+
+        return "SLIME DEMONÍACO";
+    }
+
+    private static string BossIntroEpithet(string sceneName)
+    {
+        if (sceneName == "Nivel3")
+        {
+            return "El Jefe de las Penumbras Infernales";
+        }
+
+        if (sceneName == "Nivel2")
+        {
+            return "El Titán de la Montaña Helada";
+        }
+
+        return "El Guardián Corrompido del Bosque";
+    }
+
+    private void ShowBossIntro(string bossName, string bossEpithet)
+    {
+        if (string.IsNullOrEmpty(bossName))
+        {
+            return;
+        }
+
+        StartCoroutine(BossIntroRoutine(bossName, bossEpithet));
+    }
+
+    private IEnumerator BossIntroRoutine(string bossName, string bossEpithet)
+    {
+        GameObject banner = new GameObject("Boss Intro Banner", typeof(RectTransform), typeof(CanvasGroup));
+        banner.transform.SetParent(transform, false);
+        RectTransform bannerRect = banner.GetComponent<RectTransform>();
+        bannerRect.anchorMin = new Vector2(0.5f, 0.5f);
+        bannerRect.anchorMax = new Vector2(0.5f, 0.5f);
+        bannerRect.pivot = new Vector2(0.5f, 0.5f);
+        bannerRect.anchoredPosition = new Vector2(0f, 110f);
+        bannerRect.sizeDelta = new Vector2(1200f, 236f);
+
+        CanvasGroup group = banner.GetComponent<CanvasGroup>();
+        group.alpha = 0f;
+        group.interactable = false;
+        group.blocksRaycasts = false;
+
+        CreateOverlayImage(
+            "Boss Intro Band",
+            bannerRect,
+            null,
+            new Color(0.02f, 0.02f, 0.03f, 0.72f));
+
+        TextMeshProUGUI nameText = CreateText(
+            "Boss Intro Name",
+            bannerRect,
+            bossName,
+            66,
+            TextAlignmentOptions.Center,
+            new Vector2(0f, 42f),
+            new Vector2(1160f, 92f));
+        nameText.color = new Color(1f, 0.42f, 0.34f, 1f);
+
+        TextMeshProUGUI epithetText = CreateText(
+            "Boss Intro Epithet",
+            bannerRect,
+            bossEpithet,
+            30,
+            TextAlignmentOptions.Center,
+            new Vector2(0f, -42f),
+            new Vector2(1160f, 56f));
+        epithetText.color = new Color(0.96f, 0.91f, 0.84f, 1f);
+
+        const float fadeInDuration = 0.35f;
+        const float holdDuration = 2.6f;
+        const float fadeOutDuration = 0.6f;
+
+        float timer = 0f;
+        while (timer < fadeInDuration)
+        {
+            timer += Time.deltaTime;
+            group.alpha = Mathf.Clamp01(timer / fadeInDuration);
+            yield return null;
+        }
+        group.alpha = 1f;
+
+        yield return new WaitForSeconds(holdDuration);
+
+        timer = 0f;
+        while (timer < fadeOutDuration)
+        {
+            timer += Time.deltaTime;
+            group.alpha = 1f - Mathf.Clamp01(timer / fadeOutDuration);
+            yield return null;
+        }
+
+        Destroy(banner);
     }
 
     private void BuildBar(
@@ -494,6 +606,10 @@ public class CombatHud2D : MonoBehaviour
         modalBuilding = false;
         pauseMenuOpen = isPauseOverlay;
         Time.timeScale = 0f;
+
+        // Cualquier menú modal (pausa, derrota o victoria) corta la música del
+        // jefe y los sonidos del nivel: solo deben sonar durante la pelea.
+        GameAudio.PauseAll();
     }
 
     private void CreatePausePanel(RectTransform parent)
@@ -543,7 +659,7 @@ public class CombatHud2D : MonoBehaviour
     {
         string sceneName = SceneManager.GetActiveScene().name;
         string victoryMessage = sceneName == "Nivel3"
-            ? "La cámara volcánica está a salvo"
+            ? "¡Felicidades! Has salvado al mundo"
             : sceneName == "Nivel2"
                 ? "La montaña nevada está a salvo"
                 : "El bosque está a salvo";
@@ -561,6 +677,9 @@ public class CombatHud2D : MonoBehaviour
                     panelRect,
                     new Vector2(0f, 18f),
                     RetryLevel);
+
+                // Al salvar el mundo se muestran los creditos.
+                CreditsScreen.Show("¡FELICIDADES! HAS SALVADO AL MUNDO");
             }
             else
             {
@@ -704,6 +823,7 @@ public class CombatHud2D : MonoBehaviour
 
         pauseMenuOpen = false;
         Time.timeScale = 1f;
+        GameAudio.ResumeAll();
         if (activeModalOverlay != null)
         {
             Destroy(activeModalOverlay);
@@ -730,6 +850,7 @@ public class CombatHud2D : MonoBehaviour
     private void LoadScene(string sceneName)
     {
         Time.timeScale = 1f;
+        GameAudio.ResumeAll();
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
             Time.timeScale = 0f;
@@ -742,12 +863,14 @@ public class CombatHud2D : MonoBehaviour
             GameProgression.RequestLevelEntry(sceneName);
         }
 
+        LoadingScreen.Show();
         SceneManager.LoadScene(sceneName);
     }
 
     private void OnDestroy()
     {
         Time.timeScale = 1f;
+        GameAudio.ResumeAll();
         if (playerHealthSource != null)
         {
             playerHealthSource.HealthChanged -= UpdatePlayerHealth;

@@ -16,6 +16,7 @@ public class LevelCompletion : MonoBehaviour
             return;
         }
 
+        LoadingScreen.Show();
         SceneManager.LoadScene(menuScene);
     }
 }

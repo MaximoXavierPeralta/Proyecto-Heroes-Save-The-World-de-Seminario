@@ -12,9 +12,10 @@ public class PlayerController2D : MonoBehaviour
     [SerializeField] private LayerMask damageableLayers = -1;
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float runSpeed = 7f;
+    [SerializeField] private float wizardSpeedMultiplier = 1.25f;
     [SerializeField] private float jumpSpeed = 4.6f;
-    [SerializeField] private float wizardAttackRange = 5f;
-    [SerializeField] private float wizardAttackVerticalRange = 2.8f;
+    [SerializeField] private float wizardAttackRange = 6.25f;
+    [SerializeField] private float wizardAttackVerticalRange = 3.5f;
     [SerializeField] private int wizardAttackDamage = 20;
     [SerializeField] private float idleFramesPerSecond = 7f;
     [SerializeField] private float walkFramesPerSecond = 12f;
@@ -55,6 +56,7 @@ public class PlayerController2D : MonoBehaviour
     private int facingDirection = 1;
     private int nextAttackIndex;
     private Sprite[] currentAttackFrames;
+    private bool wizardAttackSoundToggle;
 
     public float DeathAnimationDuration
     {
@@ -63,7 +65,7 @@ public class PlayerController2D : MonoBehaviour
 
     public int MaxHealth
     {
-        get { return isWizard ? 100 : 200; }
+        get { return isWizard ? 150 : 200; }
     }
 
     public string CharacterDisplayName
@@ -265,6 +267,11 @@ public class PlayerController2D : MonoBehaviour
         }
 
         float speed = isRunning ? runSpeed : moveSpeed;
+        if (isWizard)
+        {
+            speed *= wizardSpeedMultiplier;
+        }
+
         body.linearVelocity = new Vector2(horizontalInput * speed, body.linearVelocity.y);
 
         if (jumpRequested)
@@ -273,6 +280,7 @@ public class PlayerController2D : MonoBehaviour
             {
                 body.linearVelocity = new Vector2(body.linearVelocity.x, jumpSpeed);
                 jumpAnimationTimer = 0f;
+                GameAudio.PlaySfx(GameAudio.Jump, 0.7f);
             }
             jumpRequested = false;
         }
@@ -314,6 +322,7 @@ public class PlayerController2D : MonoBehaviour
         deathTimer = 0f;
         horizontalInput = 0f;
         body.linearVelocity = Vector2.zero;
+        GameAudio.StopFootsteps();
         if (deathFrames.Length > 0)
         {
             spriteRenderer.sprite = deathFrames[0];
@@ -369,6 +378,22 @@ public class PlayerController2D : MonoBehaviour
         isAttacking = true;
         attackDamageApplied = false;
         attackTimer = 0f;
+        PlayAttackSound();
+    }
+
+    private void PlayAttackSound()
+    {
+        if (isWizard)
+        {
+            GameAudio.PlaySfx(
+                wizardAttackSoundToggle ? GameAudio.WizardAttack2 : GameAudio.WizardAttack1,
+                0.75f);
+            wizardAttackSoundToggle = !wizardAttackSoundToggle;
+        }
+        else
+        {
+            GameAudio.PlaySfx(GameAudio.SwordSwing, 0.75f);
+        }
     }
 
     private void FaceBossBeforeAttack()
@@ -573,10 +598,16 @@ public class PlayerController2D : MonoBehaviour
                 if (!attackDamageApplied && frame >= impactFrame)
                 {
                     attackDamageApplied = true;
+                    if (!isWizard)
+                    {
+                        GameAudio.PlaySfx(GameAudio.SwordImpact, 0.8f);
+                    }
+
                     ApplyAttackDamage();
                 }
 
                 SetFrame(currentAttackFrames, frame);
+                GameAudio.StopFootsteps();
                 return;
             }
 
@@ -589,6 +620,7 @@ public class PlayerController2D : MonoBehaviour
             int frame = hurtFrames.Length - Mathf.CeilToInt(
                 Mathf.Max(0f, hurtTimer) * hurtFramesPerSecond);
             SetFrame(hurtFrames, frame);
+            GameAudio.StopFootsteps();
             return;
         }
 
@@ -615,11 +647,13 @@ public class PlayerController2D : MonoBehaviour
                 : jumpAnimationTimer;
             int jumpFrame = Mathf.FloorToInt(animationTime * jumpFramesPerSecond);
             SetFrame(jumpFrames, jumpFrame);
+            GameAudio.StopFootsteps();
             return;
         }
 
         jumpAnimationTimer = 0f;
         bool walking = Mathf.Abs(body.linearVelocity.x) > 0.1f;
+        UpdateFootsteps(walking);
         Sprite[] frames = !walking
             ? idleFrames
             : isRunning ? runFrames : walkFrames;
@@ -627,6 +661,19 @@ public class PlayerController2D : MonoBehaviour
             ? idleFramesPerSecond
             : isRunning ? runFramesPerSecond : walkFramesPerSecond;
         SetFrame(frames, Mathf.FloorToInt(Time.time * frameRate) % frames.Length);
+    }
+
+    private void UpdateFootsteps(bool walking)
+    {
+        if (!walking)
+        {
+            GameAudio.StopFootsteps();
+            return;
+        }
+
+        GameAudio.PlayFootsteps(
+            GameAudio.FootstepPathForScene(SceneManager.GetActiveScene().name),
+            isRunning ? 0.55f : 0.45f);
     }
 
     private void UpdateDeathAnimation()

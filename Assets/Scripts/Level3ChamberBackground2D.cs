@@ -19,21 +19,17 @@ public class Level3ChamberBackground2D : MonoBehaviour
     private static readonly string[] TopGroundTextures =
     {
         "terrain/rock-bank/tile_00",
-        "terrain/rock-bank/tile_01",
-        "terrain/rock-bank/tile_03",
-        "terrain/rock-bank/tile_00",
         "terrain/lava-path/tile_00",
         "terrain/rock-bank/tile_02",
-        "terrain/rock-bank/tile_01"
+        "terrain/rock-bank/tile_01",
+        "terrain/rock-bank/tile_02"
     };
 
     private static readonly string[] LowerGroundTextures =
     {
-        "terrain/rock-bank/tile_01",
-        "terrain/rock-bank/tile_03",
-        "terrain/lava-path/tile_06",
         "terrain/rock-bank/tile_00",
-        "terrain/rock-bank/tile_02"
+        "terrain/rock-bank/tile_02",
+        "terrain/rock-bank/tile_01"
     };
 
     private readonly List<Sprite> runtimeSprites = new List<Sprite>();

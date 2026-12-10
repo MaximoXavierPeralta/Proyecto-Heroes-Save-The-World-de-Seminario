@@ -134,6 +134,7 @@ public class FrostGuardianBoss2D : MonoBehaviour
         transform.position = appearanceStartPosition;
         transform.localScale = fullScale * 0.1f;
         isAppearing = true;
+        GameAudio.PlayMusic(GameAudio.MusicBossNivel2);
     }
 
     private void FixedUpdate()
@@ -310,6 +311,7 @@ public class FrostGuardianBoss2D : MonoBehaviour
             : 0f;
         FaceDirection(horizontalDistance);
         StopHorizontalMovement();
+        GameAudio.PlaySfx(GameAudio.Boss2Attack, 0.9f);
     }
 
     private void UpdateAttackAnimation()
@@ -371,6 +373,7 @@ public class FrostGuardianBoss2D : MonoBehaviour
             return;
         }
 
+        GameAudio.PlaySfx(GameAudio.Boss2Damage, 0.75f);
         isAttacking = false;
         hitTimer = hitFrames.Length / animationFramesPerSecond;
         if (body != null)
@@ -398,6 +401,7 @@ public class FrostGuardianBoss2D : MonoBehaviour
         hitTimer = 0f;
         deathTimer = 0f;
         StopHorizontalMovement();
+        GameAudio.PlaySfx(GameAudio.Boss2Death, 0.9f);
 
         if (bodyCollider != null)
         {

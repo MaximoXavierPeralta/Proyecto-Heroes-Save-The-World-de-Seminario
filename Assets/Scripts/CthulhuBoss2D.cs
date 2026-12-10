@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CthulhuBoss2D : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 2.65f;
+    [SerializeField] private float moveSpeed = 0.64925f;
     [SerializeField] private float meleeRange = 2.4f;
     [SerializeField] private float whipRange = 3.6f;
     [SerializeField] private float swoopRange = 7.2f;
@@ -16,6 +16,8 @@ public class CthulhuBoss2D : MonoBehaviour
     [SerializeField] private int slashDamage = 30;
     [SerializeField] private int whipDamage = 36;
     [SerializeField] private int swoopDamage = 44;
+    [SerializeField] private int hitsToStun = 5;
+    [SerializeField] private float stunDuration = 3f;
 
     private enum AttackKind
     {
@@ -58,6 +60,9 @@ public class CthulhuBoss2D : MonoBehaviour
     private bool damageApplied;
     private bool isDead;
     private Vector3 fullScale;
+    private int playerHitCount;
+    private float stunTimer;
+    private RigidbodyConstraints2D baseConstraints;
 
     public bool IsAppeared { get { return isAppeared; } }
     public float DeathAnimationDuration { get { return Mathf.Max(0.01f, deathAnimationDuration); } }
@@ -68,6 +73,17 @@ public class CthulhuBoss2D : MonoBehaviour
         bodyCollider = GetComponent<BoxCollider2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         health = GetComponent<CombatHealth2D>();
+
+        if (body != null)
+        {
+            baseConstraints = body.constraints;
+
+            // El jefe se reposiciona directamente (body.position) durante la
+            // aparicion, el swoop y el aturdimiento. Con la interpolacion activa
+            // esas escrituras desincronizan el render y el jefe desaparece; por
+            // eso se fuerza la interpolacion a None.
+            body.interpolation = RigidbodyInterpolation2D.None;
+        }
 
         idleFrames = LoadFrames("idle", "idle_", 15);
         walkFrames = LoadFrames("walk", "walk_", 12);
@@ -152,18 +168,51 @@ public class CthulhuBoss2D : MonoBehaviour
                 0f);
         }
 
+        float spawnX = transform.position.x;
+        Camera appearanceCamera = Camera.main;
+        if (player != null)
+        {
+            spawnX = player.position.x;
+        }
+        else if (appearanceCamera != null)
+        {
+            spawnX = appearanceCamera.transform.position.x;
+        }
+
+        float skyLift = appearanceLift;
+        if (appearanceCamera != null && appearanceCamera.orthographic)
+        {
+            skyLift = appearanceCamera.orthographicSize * 2f + appearanceLift;
+        }
+
         appearanceTimer = 0f;
-        appearanceBasePosition = new Vector3(transform.position.x, groundY, transform.position.z);
-        appearanceStartPosition = appearanceBasePosition + Vector3.up * appearanceLift;
+        appearanceBasePosition = new Vector3(spawnX, groundY, transform.position.z);
+        appearanceStartPosition = appearanceBasePosition + Vector3.up * skyLift;
         transform.position = appearanceStartPosition;
         transform.localScale = fullScale * 0.25f;
         isAppearing = true;
+        GameAudio.PlayMusic(GameAudio.MusicBossNivel3);
+        GameAudio.PlaySfx(GameAudio.Boss3Walk, 0.85f);
     }
 
     private void FixedUpdate()
     {
         if (body == null || !isAppeared || isDead)
         {
+            return;
+        }
+
+        // Durante el aturdimiento el jefe queda inmovil. Las constraints
+        // fijadas en TriggerStun impiden que la fisica lo desplace, pero eso
+        // tambien hace que las paredes de camara (Arena Boundary), que se
+        // mueven con el jugador, lo dejen atras al alejarse: el jefe "desaparece"
+        // de la vista y del alcance. Por eso ademas se lo mantiene dentro del
+        // encuadre de la camara mientras dura el aturdimiento.
+        if (stunTimer > 0f)
+        {
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            KeepInsideCameraView();
             return;
         }
 
@@ -216,6 +265,18 @@ public class CthulhuBoss2D : MonoBehaviour
         if (isDead)
         {
             UpdateDeathAnimation();
+            return;
+        }
+
+        if (stunTimer > 0f)
+        {
+            stunTimer -= Time.deltaTime;
+            if (stunTimer <= 0f)
+            {
+                EndStun();
+            }
+
+            UpdateStunAnimation();
             return;
         }
 
@@ -354,6 +415,7 @@ public class CthulhuBoss2D : MonoBehaviour
 
         FaceDirection(horizontalDistance);
         StopHorizontalMovement();
+        GameAudio.PlaySfx(GameAudio.Boss3Attack, 0.9f);
     }
 
     private Sprite[] GetAttackFrames(AttackKind kind)
@@ -436,7 +498,27 @@ public class CthulhuBoss2D : MonoBehaviour
 
     private void OnDamaged(int damage)
     {
-        if (isDead || hurtFrames.Length == 0 || currentAttackKind == AttackKind.Swoop && isAttacking)
+        if (isDead)
+        {
+            return;
+        }
+
+        // Cada golpe efectivo del jugador cuenta; cada "hitsToStun" lo aturde.
+        // No se cuentan golpes durante el aturdimiento para que dure siempre
+        // los 3 segundos completos sin refrescarse.
+        if (isAppeared && stunTimer <= 0f)
+        {
+            playerHitCount++;
+            if (playerHitCount >= Mathf.Max(1, hitsToStun))
+            {
+                playerHitCount = 0;
+                TriggerStun();
+                return;
+            }
+        }
+
+        if (stunTimer > 0f || hurtFrames.Length == 0 ||
+            (currentAttackKind == AttackKind.Swoop && isAttacking))
         {
             return;
         }
@@ -445,6 +527,79 @@ public class CthulhuBoss2D : MonoBehaviour
         {
             hitTimer = hurtFrames.Length / animationFramesPerSecond;
             StopHorizontalMovement();
+        }
+    }
+
+    private void TriggerStun()
+    {
+        if (isDead || !isAppeared)
+        {
+            return;
+        }
+
+        stunTimer = Mathf.Max(0.1f, stunDuration);
+        isAttacking = false;
+        damageApplied = true;
+        hitTimer = 0f;
+        StopHorizontalMovement();
+
+        if (body != null)
+        {
+            // Se congelan las constraints para que la fisica no pueda moverlo
+            // (empujones, colisiones o el interpolado). Se restauran al salir.
+            body.linearVelocity = Vector2.zero;
+            body.angularVelocity = 0f;
+            body.position = new Vector2(body.position.x, groundY);
+            body.constraints = RigidbodyConstraints2D.FreezeAll;
+        }
+    }
+
+    private void EndStun()
+    {
+        if (body != null)
+        {
+            body.constraints = baseConstraints;
+        }
+    }
+
+    private void KeepInsideCameraView()
+    {
+        if (body == null)
+        {
+            return;
+        }
+
+        Camera viewCamera = Camera.main;
+        if (viewCamera == null || !viewCamera.orthographic)
+        {
+            return;
+        }
+
+        // Mientras el jefe esta aturdido las constraints fijadas en TriggerStun
+        // impiden que las paredes de camara (Arena Boundary) lo arrastren. Si el
+        // jugador se aleja, la camara lo sigue y el jefe quedaria fuera de la
+        // vista (y del alcance de los golpes). Por eso se lo mantiene dentro del
+        // encuadre a mano, viajando con la camara hasta que termine el stun.
+        float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
+        float margin = Mathf.Min(1f, halfWidth * 0.25f);
+        float cameraX = viewCamera.transform.position.x;
+        float clampedX = Mathf.Clamp(
+            body.position.x,
+            cameraX - halfWidth + margin,
+            cameraX + halfWidth - margin);
+        body.position = new Vector2(clampedX, groundY);
+    }
+
+    private void UpdateStunAnimation()
+    {
+        if (hurtFrames.Length > 0)
+        {
+            int frame = Mathf.FloorToInt((stunDuration - stunTimer) * animationFramesPerSecond);
+            SetFrame(hurtFrames, Mathf.Clamp(frame, 0, hurtFrames.Length - 1));
+        }
+        else if (idleFrames.Length > 0)
+        {
+            SetFrame(idleFrames, 0);
         }
     }
 
@@ -463,8 +618,11 @@ public class CthulhuBoss2D : MonoBehaviour
         isAppeared = true;
         isAttacking = false;
         hitTimer = 0f;
+        stunTimer = 0f;
+        playerHitCount = 0;
         deathTimer = 0f;
         StopHorizontalMovement();
+        GameAudio.PlaySfx(GameAudio.Boss3Death, 0.9f);
 
         if (bodyCollider != null)
         {
@@ -473,6 +631,7 @@ public class CthulhuBoss2D : MonoBehaviour
 
         if (body != null)
         {
+            body.constraints = baseConstraints;
             body.simulated = false;
         }
     }

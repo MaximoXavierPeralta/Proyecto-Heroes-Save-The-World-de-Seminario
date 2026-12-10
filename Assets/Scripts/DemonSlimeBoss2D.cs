@@ -132,6 +132,7 @@ public class DemonSlimeBoss2D : MonoBehaviour
         transform.position = appearanceStartPosition;
         transform.localScale = fullScale * 0.1f;
         isAppearing = true;
+        GameAudio.PlayMusic(GameAudio.MusicBossNivel1);
     }
 
     private void FixedUpdate()
@@ -308,6 +309,7 @@ public class DemonSlimeBoss2D : MonoBehaviour
             : 0f;
         FaceDirection(horizontalDistance);
         StopHorizontalMovement();
+        GameAudio.PlaySfx(GameAudio.Boss1Attack, 0.9f);
     }
 
     private void UpdateAttackAnimation()
@@ -369,6 +371,7 @@ public class DemonSlimeBoss2D : MonoBehaviour
             return;
         }
 
+        GameAudio.PlaySfx(GameAudio.Boss1Damage, 0.75f);
         isAttacking = false;
         hitTimer = hitFrames.Length / animationFramesPerSecond;
         if (body != null)
@@ -396,6 +399,7 @@ public class DemonSlimeBoss2D : MonoBehaviour
         hitTimer = 0f;
         deathTimer = 0f;
         StopHorizontalMovement();
+        GameAudio.PlaySfx(GameAudio.Boss1Death, 0.9f);
 
         if (bodyCollider != null)
         {

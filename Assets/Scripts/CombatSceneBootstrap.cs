@@ -196,7 +196,7 @@ public static class CombatSceneBootstrap
         CthulhuBoss2D cthulhuBoss = Object.FindFirstObjectByType<CthulhuBoss2D>();
         if (cthulhuBoss != null)
         {
-            CombatHealth2D bossHealth = EnsureHealth(cthulhuBoss.gameObject, 1700);
+            CombatHealth2D bossHealth = EnsureHealth(cthulhuBoss.gameObject, 1500);
             cthulhuBoss.Initialize(playerTransform, playerHealth, floorHeight, waitForPhaseTwo);
             return bossHealth;
         }

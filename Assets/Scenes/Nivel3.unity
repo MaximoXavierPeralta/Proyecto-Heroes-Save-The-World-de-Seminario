@@ -530,7 +530,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -2.438889, z: 0}
-  m_LocalScale: {x: 4.2, y: 4.2, z: 1}
+  m_LocalScale: {x: 8.4, y: 8.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -558,7 +558,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 1
+  m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
@@ -679,7 +679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1b8c30d9e414b7a8c2d5e6f7a8b9c01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CthulhuBoss2D
-  moveSpeed: 2.65
+  moveSpeed: 0.64925
   meleeRange: 2.4
   whipRange: 3.6
   swoopRange: 7.2
@@ -687,12 +687,14 @@ MonoBehaviour:
   swoopHeight: 2.5
   verticalAttackRange: 2.4
   animationFramesPerSecond: 12
-  appearanceAnimationDuration: 2.2
+  appearanceAnimationDuration: 2.6
   appearanceLift: 3.5
   deathAnimationDuration: 2.6
   slashDamage: 30
   whipDamage: 36
   swoopDamage: 44
+  hitsToStun: 5
+  stunDuration: 3
 --- !u!114 &3000006020
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -705,7 +707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 649bbb56a7dc8754783468af66dffbe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CombatHealth2D
-  maxHealth: 1700
+  maxHealth: 1500
   isPlayer: 0
   playerDamageCooldown: 0.45
   bossDamageCooldown: 0.08
@@ -1066,8 +1068,8 @@ MonoBehaviour:
   moveSpeed: 5
   runSpeed: 7
   jumpSpeed: 4.6
-  wizardAttackRange: 5
-  wizardAttackVerticalRange: 2.8
+  wizardAttackRange: 6.25
+  wizardAttackVerticalRange: 3.5
   wizardAttackDamage: 20
   idleFramesPerSecond: 7
   walkFramesPerSecond: 12
