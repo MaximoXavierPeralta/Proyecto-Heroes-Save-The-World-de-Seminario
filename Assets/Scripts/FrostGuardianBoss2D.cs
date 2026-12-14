@@ -59,6 +59,15 @@ public class FrostGuardianBoss2D : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         health = GetComponent<CombatHealth2D>();
 
+        if (body != null)
+        {
+            // El jefe se reposiciona directamente (body.position) durante la
+            // aparicion, el salto y al recibir golpes. Con la interpolacion activa
+            // esas escrituras desincronizan el render y el jefe puede desaparecer;
+            // por eso se fuerza la interpolacion a None.
+            body.interpolation = RigidbodyInterpolation2D.None;
+        }
+
         idleFrames = LoadFrames("idle", "idle_", 6);
         walkFrames = LoadFrames("walk", "walk_", 10);
         attackFrames = LoadFrames("attack", "1_atk_", 14);
@@ -143,6 +152,12 @@ public class FrostGuardianBoss2D : MonoBehaviour
         {
             return;
         }
+
+        // Durante el ataque o el golpe el jefe fija su velocidad a cero y las
+        // paredes de camara (Arena Boundary) dejan de arrastrarlo: al alejarse el
+        // jugador la camara lo sigue y el jefe queda fuera de la vista (y del
+        // alcance). Se lo mantiene dentro del encuadre a mano.
+        KeepInsideCameraView();
 
         if (isAttacking && isLeapAttack)
         {
@@ -442,6 +457,35 @@ public class FrostGuardianBoss2D : MonoBehaviour
 
         facingDirection = horizontalDistance < 0f ? -1 : 1;
         spriteRenderer.flipX = facingDirection > 0;
+    }
+
+    private void KeepInsideCameraView()
+    {
+        if (body == null)
+        {
+            return;
+        }
+
+        Camera viewCamera = Camera.main;
+        if (viewCamera == null || !viewCamera.orthographic)
+        {
+            return;
+        }
+
+        // Se conserva la Y actual para no arruinar el arco del salto; solo se
+        // corrige la horizontal cuando el jefe queda fuera del encuadre.
+        float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
+        float margin = Mathf.Min(1f, halfWidth * 0.25f);
+        float cameraX = viewCamera.transform.position.x;
+        float clampedX = Mathf.Clamp(
+            body.position.x,
+            cameraX - halfWidth + margin,
+            cameraX + halfWidth - margin);
+
+        if (!Mathf.Approximately(clampedX, body.position.x))
+        {
+            body.position = new Vector2(clampedX, body.position.y);
+        }
     }
 
     private void StopHorizontalMovement()
