@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class CthulhuBoss2D : MonoBehaviour
 {
-    [SerializeField] private float moveSpeed = 0.64925f;
+    [SerializeField] private float moveSpeed = 2.65f;
     [SerializeField] private float meleeRange = 2.4f;
     [SerializeField] private float whipRange = 3.6f;
     [SerializeField] private float swoopRange = 7.2f;
@@ -83,6 +83,13 @@ public class CthulhuBoss2D : MonoBehaviour
             // esas escrituras desincronizan el render y el jefe desaparece; por
             // eso se fuerza la interpolacion a None.
             body.interpolation = RigidbodyInterpolation2D.None;
+
+            // Las paredes "Arena Boundary" (capa Boundary) se mueven con la
+            // camara. Como son colisionadores que se desplazan, empujan y
+            // atrapan al jefe: lo arrastran junto al jugador o lo dejan
+            // encerrado detras al salir de camara. Se excluye esa capa para que
+            // el jefe quede libre en su posicion.
+            body.excludeLayers = LayerMask.GetMask("Boundary");
         }
 
         idleFrames = LoadFrames("idle", "idle_", 15);
@@ -168,26 +175,11 @@ public class CthulhuBoss2D : MonoBehaviour
                 0f);
         }
 
-        float spawnX = transform.position.x;
-        Camera appearanceCamera = Camera.main;
-        if (player != null)
-        {
-            spawnX = player.position.x;
-        }
-        else if (appearanceCamera != null)
-        {
-            spawnX = appearanceCamera.transform.position.x;
-        }
-
-        float skyLift = appearanceLift;
-        if (appearanceCamera != null && appearanceCamera.orthographic)
-        {
-            skyLift = appearanceCamera.orthographicSize * 2f + appearanceLift;
-        }
-
+        // El jefe aparece en su propio sitio (no encima del jugador): baja desde
+        // el aire hasta el suelo en su posicion y luego camina hacia el jugador.
         appearanceTimer = 0f;
-        appearanceBasePosition = new Vector3(spawnX, groundY, transform.position.z);
-        appearanceStartPosition = appearanceBasePosition + Vector3.up * skyLift;
+        appearanceBasePosition = new Vector3(transform.position.x, groundY, transform.position.z);
+        appearanceStartPosition = appearanceBasePosition + Vector3.up * appearanceLift;
         transform.position = appearanceStartPosition;
         transform.localScale = fullScale * 0.25f;
         isAppearing = true;
@@ -202,16 +194,11 @@ public class CthulhuBoss2D : MonoBehaviour
             return;
         }
 
-        // El jefe se mantiene dentro del encuadre en TODOS los estados de
-        // combate. Las paredes de camara (Arena Boundary) solo lo arrastran
-        // mientras la fisica lo mueve: al fijar la velocidad a cero (ataque,
-        // golpe recibido o aturdimiento) dejan de empujarlo y, si el jugador se
-        // aleja, la camara lo sigue y el jefe queda fuera de la vista y del
-        // alcance. Se conserva la Y actual para no arruinar el arco del swoop.
-        KeepInsideCameraView();
-
         if (stunTimer > 0f)
         {
+            // Durante el aturdimiento el jefe queda inmovil en el lugar donde
+            // fue aturdido: se anula la velocidad, pero no se lo desplaza junto
+            // a la camara.
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
             body.position = new Vector2(body.position.x, groundY);
@@ -561,35 +548,6 @@ public class CthulhuBoss2D : MonoBehaviour
         if (body != null)
         {
             body.constraints = baseConstraints;
-        }
-    }
-
-    private void KeepInsideCameraView()
-    {
-        if (body == null)
-        {
-            return;
-        }
-
-        Camera viewCamera = Camera.main;
-        if (viewCamera == null || !viewCamera.orthographic)
-        {
-            return;
-        }
-
-        // Se conserva la Y actual para no arruinar el arco del swoop; solo se
-        // corrige la horizontal cuando el jefe queda fuera del encuadre.
-        float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
-        float margin = Mathf.Min(1f, halfWidth * 0.25f);
-        float cameraX = viewCamera.transform.position.x;
-        float clampedX = Mathf.Clamp(
-            body.position.x,
-            cameraX - halfWidth + margin,
-            cameraX + halfWidth - margin);
-
-        if (!Mathf.Approximately(clampedX, body.position.x))
-        {
-            body.position = new Vector2(clampedX, body.position.y);
         }
     }
 

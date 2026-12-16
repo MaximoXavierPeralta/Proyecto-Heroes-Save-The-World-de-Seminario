@@ -4,7 +4,7 @@ using UnityEngine;
 public class DemonSlimeBoss2D : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2.4255f;
-    [SerializeField] private float meleeRange = 2.25f;
+    [SerializeField] private float meleeRange = 2.4075f;
     [SerializeField] private float leapRange = 6f;
     [SerializeField] private float leapDistance = 4.5f;
     [SerializeField] private float leapHeight = 2.4f;

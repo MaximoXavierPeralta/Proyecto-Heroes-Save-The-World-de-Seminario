@@ -309,5 +309,13 @@ public class AudioManager : MonoBehaviour
                 GameAudio.PlayAmbient(ambientPath);
             }
         }
+
+        if (sceneName == Level3SceneName)
+        {
+            // Precarga el tema del jefe en la fase 2. Si se cargara recien al
+            // morir los demonios, la carga del clip en pleno combate produce un
+            // tiron; aqui se hace al entrar al nivel.
+            GameAudio.LoadClip(GameAudio.MusicBossNivel3);
+        }
     }
 }

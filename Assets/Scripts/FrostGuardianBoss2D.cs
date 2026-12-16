@@ -4,7 +4,7 @@ using UnityEngine;
 public class FrostGuardianBoss2D : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 2.2f;
-    [SerializeField] private float meleeRange = 2.5f;
+    [SerializeField] private float meleeRange = 2.675f;
     [SerializeField] private float leapRange = 7f;
     [SerializeField] private float leapDistance = 5f;
     [SerializeField] private float leapHeight = 2.6f;

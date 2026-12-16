@@ -680,7 +680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FrostGuardianBoss2D
   moveSpeed: 2.2
-  meleeRange: 2.5
+  meleeRange: 2.675
   leapRange: 7
   leapDistance: 5
   leapHeight: 2.6

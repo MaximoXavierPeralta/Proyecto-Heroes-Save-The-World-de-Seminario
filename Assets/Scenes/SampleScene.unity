@@ -680,7 +680,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DemonSlimeBoss2D
   moveSpeed: 2.4255
-  meleeRange: 2.25
+  meleeRange: 2.4075
   leapRange: 6
   leapDistance: 4.5
   leapHeight: 2.4

@@ -679,7 +679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f1b8c30d9e414b7a8c2d5e6f7a8b9c01, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CthulhuBoss2D
-  moveSpeed: 0.64925
+  moveSpeed: 2.65
   meleeRange: 2.4
   whipRange: 3.6
   swoopRange: 7.2
