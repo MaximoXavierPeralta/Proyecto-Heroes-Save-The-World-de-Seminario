@@ -202,17 +202,19 @@ public class CthulhuBoss2D : MonoBehaviour
             return;
         }
 
-        // Durante el aturdimiento el jefe queda inmovil. Las constraints
-        // fijadas en TriggerStun impiden que la fisica lo desplace, pero eso
-        // tambien hace que las paredes de camara (Arena Boundary), que se
-        // mueven con el jugador, lo dejen atras al alejarse: el jefe "desaparece"
-        // de la vista y del alcance. Por eso ademas se lo mantiene dentro del
-        // encuadre de la camara mientras dura el aturdimiento.
+        // El jefe se mantiene dentro del encuadre en TODOS los estados de
+        // combate. Las paredes de camara (Arena Boundary) solo lo arrastran
+        // mientras la fisica lo mueve: al fijar la velocidad a cero (ataque,
+        // golpe recibido o aturdimiento) dejan de empujarlo y, si el jugador se
+        // aleja, la camara lo sigue y el jefe queda fuera de la vista y del
+        // alcance. Se conserva la Y actual para no arruinar el arco del swoop.
+        KeepInsideCameraView();
+
         if (stunTimer > 0f)
         {
             body.linearVelocity = Vector2.zero;
             body.angularVelocity = 0f;
-            KeepInsideCameraView();
+            body.position = new Vector2(body.position.x, groundY);
             return;
         }
 
@@ -575,11 +577,8 @@ public class CthulhuBoss2D : MonoBehaviour
             return;
         }
 
-        // Mientras el jefe esta aturdido las constraints fijadas en TriggerStun
-        // impiden que las paredes de camara (Arena Boundary) lo arrastren. Si el
-        // jugador se aleja, la camara lo sigue y el jefe quedaria fuera de la
-        // vista (y del alcance de los golpes). Por eso se lo mantiene dentro del
-        // encuadre a mano, viajando con la camara hasta que termine el stun.
+        // Se conserva la Y actual para no arruinar el arco del swoop; solo se
+        // corrige la horizontal cuando el jefe queda fuera del encuadre.
         float halfWidth = viewCamera.orthographicSize * viewCamera.aspect;
         float margin = Mathf.Min(1f, halfWidth * 0.25f);
         float cameraX = viewCamera.transform.position.x;
@@ -587,7 +586,11 @@ public class CthulhuBoss2D : MonoBehaviour
             body.position.x,
             cameraX - halfWidth + margin,
             cameraX + halfWidth - margin);
-        body.position = new Vector2(clampedX, groundY);
+
+        if (!Mathf.Approximately(clampedX, body.position.x))
+        {
+            body.position = new Vector2(clampedX, body.position.y);
+        }
     }
 
     private void UpdateStunAnimation()
